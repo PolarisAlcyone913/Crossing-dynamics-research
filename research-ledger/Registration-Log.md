@@ -55,3 +55,9 @@ No experiment had been run and no experimental results existed when either proto
 Each amendment was added in its own commit, after both v1 releases were published. The v1 protocols, tags and releases are unchanged.
 
 Clarification added 2026-12-17: the statement that the principal investigator is the only person able to run CD-002, in the Amendment 02 row above and in CD-002 Amendments 01 and 02, concerns project execution. It makes no claim about possible independent execution by third parties.
+
+## Analytical notes outside the registrations
+
+| Note | Date | Relation to the registrations |
+|---|---|---|
+| [Unequal kicks on the ten-oscillator ring](../exploratory-analysis/Unequal-Kick-Analytical-Note-2026-12-17.md) | 2026-12-17 | Not part of CD-001 or CD-002 and not a registered prediction; recorded before any CD-001 or CD-002 run. |
