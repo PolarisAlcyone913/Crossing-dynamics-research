@@ -41,6 +41,14 @@ assert len(AMPLITUDES_DEG) == 358
 # Two-twist target potential, U = N (1 - cos(2 pi * 2 / N)) (v1 section 5: about 6.90983).
 U_TARGET = N * (1.0 - math.cos(TWO_PI * 2 / N))
 
+# CD-002 v1 registers zero-displacement controls (section 4) but no rule for a failed one.
+ZERO_CONTROL_NOTE = (
+    "CD-002 v1 registers zero-displacement controls but states no rule for a failed one. "
+    "Every trial uses the same numerical core as this control, so a failure would point to a "
+    "fault in the shared implementation. The code reports the failure and changes no verdict; "
+    "how a failure affects verdicts is for the principal investigator to decide."
+)
+
 SYNC = "synchronization"
 UNIFORM = "verified_nonzero_uniform_winding"
 NONUNIFORM = "settled_nonuniform_stationary"
@@ -55,8 +63,14 @@ def initial_state(k: int, d_rad: float):
     return theta
 
 
-def reflection(k: int):
-    """The map theta'_j = -theta_{k-j} (indices mod N), which preserves the start and the equations."""
+SIGNED = "addendum_signed_reflection"
+UNSIGNED = "restriction_B_reflection_through_0_and_5"
+
+
+def signed_reflection(k: int):
+    """Analytical Addendum 01 section 3: theta'_j = -theta_{k-j} (indices mod N).
+    It preserves the start of every family and the equations. It does not reverse
+    winding, so it does not by itself exclude a uniform twist."""
     idx = np.array([(k - j) % N for j in range(N)])
 
     def error(theta):
@@ -64,6 +78,21 @@ def reflection(k: int):
 
     def project(theta):
         return 0.5 * (theta - theta[idx])
+
+    return error, project
+
+
+def unsigned_reflection():
+    """v1 section 6, Restriction B: reflection through oscillators 0 and 5,
+    theta'_j = theta_{-j} (indices mod N). It preserves the Family C start and the
+    equations, and it reverses winding, so it excludes nonzero uniform twists."""
+    idx = np.array([(-j) % N for j in range(N)])
+
+    def error(theta):
+        return float(np.max(circular_distance(theta, theta[idx])))
+
+    def project(theta):
+        return 0.5 * (theta + theta[idx])
 
     return error, project
 
@@ -82,16 +111,25 @@ def classify_state(rec: dict) -> dict:
 
 
 def run_trial(family: str, d_deg: int, *, symmetry_enforced: bool = False) -> dict:
+    if symmetry_enforced and family != "C":
+        raise ValueError("symmetry-enforced verification is registered only for Family C")
     k = FAMILIES[family]
     d = math.radians(d_deg)
-    err, proj = reflection(k)
+    signed_err, _ = signed_reflection(k)
+    errors = {SIGNED: signed_err}
+    if family == "C":
+        unsigned_err, unsigned_proj = unsigned_reflection()
+        errors[UNSIGNED] = unsigned_err
     start = initial_state(k, d)
     trial = {"family": family, "pair": [0, k], "d_deg": d_deg,
              "initial_potential": potential(start, K), "symmetry_enforced": symmetry_enforced,
              "integrations": {}}
     classes = []
     for h in STEP_SIZES:
-        rel = relax(start, K, h, reflection_error=err, project=proj if symmetry_enforced else None)
+        # The symmetry-enforced verification (v1 section 9) is defined only for Family C,
+        # and it enforces the registered Restriction B reflection.
+        rel = relax(start, K, h, symmetry_errors=errors,
+                    project=unsigned_proj if symmetry_enforced else None)
         rec = state_record(rel, K)
         rec.update(classify_state(rec))
         trial["integrations"][str(h)] = rec
@@ -179,12 +217,15 @@ def score(trials: dict, failed: set) -> dict:
     return out
 
 
-def secondary_outcomes(trials: dict) -> dict:
-    """v1 section 11, computed from resolved trials. Raw records hold everything else."""
+def secondary_outcomes(trials: dict, failed: set) -> dict:
+    """v1 section 11, computed from resolved trials. A trial with a failed implementation
+    check is not counted as resolved: it is listed as pending investigation, with its
+    computed classification kept beside it. Raw records hold everything else."""
     out = {}
     for fam in FAMILIES:
         ts = [trials[(fam, d)] for d in AMPLITUDES_DEG]
-        resolved = [t for t in ts if t["classification"] != UNRESOLVED]
+        pending = [t for t in ts if (fam, t["d_deg"]) in failed]
+        resolved = [t for t in ts if t["classification"] != UNRESOLVED and (fam, t["d_deg"]) not in failed]
         dest = {}
         for t in resolved:
             key = f"{t['classification']}:{t.get('winding')}"
@@ -198,9 +239,19 @@ def secondary_outcomes(trials: dict) -> dict:
             "distinct_windings": sorted({t["winding"] for t in resolved if t.get("winding") is not None}),
             "destinations": dest,
             "fraction_changing_winding": f"{sum(1 for t in resolved if t.get('winding'))}/{len(ts)}",
-            "unresolved": len(ts) - len(resolved),
+            "resolved": len(resolved),
+            "pending_investigation": [
+                {"d_deg": t["d_deg"], "computed_classification": t["classification"],
+                 "computed_winding": t.get("winding"), "failed_checks": t["failed_implementation_checks"]}
+                for t in pending
+            ],
+            "unresolved_without_failed_check": sum(
+                1 for t in ts if t["classification"] == UNRESOLVED and (fam, t["d_deg"]) not in failed),
             "step_size_disagreements": sum(1 for t in ts if t.get("reason") == "step_size_disagreement"),
-            "max_reflection_error": max(r["max_reflection_error"] for t in ts for r in t["integrations"].values()),
+            "max_symmetry_errors": {
+                name: max(r["max_symmetry_errors"][name] for t in ts for r in t["integrations"].values())
+                for name in ts[0]["integrations"][str(STEP_SIZES[0])]["max_symmetry_errors"]
+            },
         }
     return out
 
@@ -226,7 +277,9 @@ def plan() -> str:
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    # allow_abbrev=False: only the full --execute flag starts a run.
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 allow_abbrev=False)
     ap.add_argument("--execute", action="store_true", help="run the registered protocol")
     ap.add_argument("--output", default=None, help="output directory (default: results/CD-002/run-<UTC time>)")
     args = ap.parse_args()
@@ -268,11 +321,17 @@ def main():
         "failed_implementation_checks": check_log,
         "note_on_failed_checks": ("Trials listed here are treated as unresolved until each failure is "
                                   "investigated, resolved and documented. Raw results are kept in full."),
-        "zero_control_remains_synchronized": z["remains_synchronized"],
-        "secondary_outcomes": secondary_outcomes(trials),
+        "zero_control": {
+            "remains_synchronized": z["remains_synchronized"],
+            "note": ZERO_CONTROL_NOTE,
+        },
+        "secondary_outcomes": secondary_outcomes(trials, failed),
         "raw_results": os.path.basename(raw_path),
     }
     write_json(os.path.join(out_dir, "summary.json"), summary)
+    if not z["remains_synchronized"]:
+        print("WARNING: the zero-displacement control did not remain synchronized. "
+              "See zero_control in summary.json before reading any verdict.")
     print(f"Wrote {out_dir}")
 
 

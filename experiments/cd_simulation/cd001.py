@@ -234,17 +234,32 @@ def score(conditions: dict, unknown: set) -> dict:
 
 
 def secondary(trials) -> dict:
-    """Secondary outcomes (v1 section 11) for one location in one network condition."""
-    resolved = [t for t in trials if t["status"] == "resolved"]
-    outbound_nonzero = [t for t in resolved if t["outbound_winding"] != 0]
-    successes = [t for t in resolved if t["success"]]
+    """Secondary outcomes (v1 section 11) for one location in one network condition.
+
+    A verified outbound transition (settled, same signed nonzero winding at both step
+    sizes) counts as outbound accessibility whatever happens on the return, so it is
+    counted here even when the return is unresolved. Primary scoring is unchanged."""
+    verified_outbound = [t for t in trials if t.get("outbound_winding", 0) != 0]
+    successes = [t for t in trials if t["success"]]
+    not_restored = [t for t in verified_outbound if t.get("return_classification") == "settled_not_restored"]
+    return_unresolved = [t for t in verified_outbound
+                         if t["status"] == UNRESOLVED and t.get("reason", "").startswith("return_")]
     disagreements = [t for t in trials if t.get("reason", "").endswith("step_size_disagreement")]
     return {
-        "distinct_accessible_windings": sorted({t["outbound_winding"] for t in outbound_nonzero}),
+        "distinct_accessible_windings": sorted({t["outbound_winding"] for t in verified_outbound}),
         "minimum_successful_abs_displacement_deg": min((abs(t["d_deg"]) for t in successes), default=None),
-        "outbound_transition_coverage": f"{len(outbound_nonzero)}/{N_SETTINGS}",
-        "conditional_return_coverage": (f"{len(successes)}/{len(outbound_nonzero)}" if outbound_nonzero else None),
-        "unresolved": len(trials) - len(resolved),
+        "outbound_transition_coverage": f"{len(verified_outbound)}/{N_SETTINGS}",
+        "returns": {
+            "restored": len(successes),
+            "settled_not_restored": len(not_restored),
+            "unresolved": len(return_unresolved),
+        },
+        "conditional_return_coverage": {
+            "restored_over_verified_outbound": (
+                f"{len(successes)}/{len(verified_outbound)}" if verified_outbound else None),
+            "denominator": "every verified nonzero outbound transition, including those whose return is unresolved",
+        },
+        "outbound_unresolved": sum(1 for t in trials if t.get("reason", "").startswith("outbound_")),
         "step_size_disagreements": len(disagreements),
     }
 
@@ -258,7 +273,9 @@ def plan() -> str:
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    # allow_abbrev=False: only the full --execute flag starts a run.
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 allow_abbrev=False)
     ap.add_argument("--execute", action="store_true", help="run the registered protocol")
     ap.add_argument("--output", default=None, help="output directory (default: results/CD-001/run-<UTC time>)")
     args = ap.parse_args()

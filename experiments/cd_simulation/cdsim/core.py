@@ -24,7 +24,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Callable, Optional
+from typing import Callable, Dict, Optional
 
 import numpy as np
 
@@ -98,7 +98,7 @@ class Relaxation:
     t_end: float             # time at which settling was declared, or MAX_TIME
     t_window_start: Optional[float]  # start of the first settling window (None if not settled)
     steps: int
-    max_reflection_error: Optional[float]
+    max_symmetry_errors: Dict[str, float]  # largest value of each monitored symmetry error
 
 
 def relax(
@@ -106,7 +106,7 @@ def relax(
     K,
     h: float,
     *,
-    reflection_error: Optional[Callable[[np.ndarray], float]] = None,
+    symmetry_errors: Optional[Dict[str, Callable[[np.ndarray], float]]] = None,
     project: Optional[Callable[[np.ndarray], np.ndarray]] = None,
 ) -> Relaxation:
     """Integrate from theta0 until the registered settling criterion is met or MAX_TIME passes.
@@ -118,9 +118,10 @@ def relax(
     the state at that grid point, which is where CD-001 Amendment 01 section 1
     applies the reverse intervention.
 
-    reflection_error, if given, is evaluated at every grid point and its maximum
-    is recorded. project, if given, is applied after every step (used only for
-    the CD-002 symmetry-enforced verification calculation).
+    symmetry_errors, if given, maps a name to a function of the state; each is
+    evaluated at every grid point and its maximum is recorded under that name.
+    project, if given, is applied after every step (used only for the CD-002
+    symmetry-enforced verification calculation).
     """
     n_max = int(round(MAX_TIME / h))
     n_window = int(round(SETTLE_WINDOW / h))
@@ -128,15 +129,16 @@ def relax(
     if project is not None:
         theta = project(theta)
     run = 0
-    refl_max = 0.0 if reflection_error is not None else None
+    symmetry_errors = symmetry_errors or {}
+    sym_max = {name: 0.0 for name in symmetry_errors}
     for n in range(n_max + 1):
         k1 = velocity(theta, K)
-        if reflection_error is not None:
-            refl_max = max(refl_max, float(reflection_error(theta)))
+        for name, fn in symmetry_errors.items():
+            sym_max[name] = max(sym_max[name], float(fn(theta)))
         if float(np.max(np.abs(k1))) < SETTLE_VELOCITY:
             run += 1
             if run >= n_window + 1:
-                return Relaxation(True, theta, n * h, (n - n_window) * h, n, refl_max)
+                return Relaxation(True, theta, n * h, (n - n_window) * h, n, sym_max)
         else:
             run = 0
         if n == n_max:
@@ -144,7 +146,7 @@ def relax(
         theta = rk4_step(theta, K, h, k1)
         if project is not None:
             theta = project(theta)
-    return Relaxation(False, theta, n_max * h, None, n_max, refl_max)
+    return Relaxation(False, theta, n_max * h, None, n_max, sym_max)
 
 
 def state_record(rel: Relaxation, K) -> dict:
@@ -159,7 +161,7 @@ def state_record(rel: Relaxation, K) -> dict:
         "final_phases": [float(x) for x in rel.theta],
         "final_wrapped_differences": [float(x) for x in wrapped_differences(rel.theta)],
         "potential": potential(rel.theta, K),
-        "max_reflection_error": rel.max_reflection_error,
+        "max_symmetry_errors": rel.max_symmetry_errors,
     }
 
 
