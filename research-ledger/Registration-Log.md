@@ -48,5 +48,6 @@ No experiment had been run and no experimental results existed when either proto
 | Amendment | Amends | Date | Results available when written |
 |---|---|---|---|
 | [CD-002 Amendment 01: Scoring of the Primary and Secondary Predictions](../preregistrations/CD-002-Amendment-01-2026-12-17.md) | CD-002 v1 §§8–10 (scoring rules only; interventions and success criteria unchanged) | 2026-12-17 | None. No CD-002 runs or results existed. |
+| [CD-002 Amendment 02: Withholding Verdicts After a Failed Implementation Check](../preregistrations/CD-002-Amendment-02-2026-12-17.md) | CD-002 v1 as amended by Amendment 01 (adds one rule on failed implementation checks) | 2026-12-17 | No CD-002 code, runs or results recorded in this repository; the principal investigator, the only person able to run CD-002, states that no run has taken place. |
 
-The amendment was added in its own commit, after both v1 releases were published. The v1 protocols, tags and releases are unchanged.
+Each amendment was added in its own commit, after both v1 releases were published. The v1 protocols, tags and releases are unchanged.
