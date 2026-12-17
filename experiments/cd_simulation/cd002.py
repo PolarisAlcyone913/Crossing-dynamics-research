@@ -1,0 +1,280 @@
+"""CD-002: Intervention Geometry, Symmetry and the Expansion of Reachable Sets.
+
+Implements CD-002 v1 (tag CD-002-preregistration) as amended by Amendment 01 and
+Amendment 02, with the verification requirements of Analytical Addendum 01
+(sections 7 and 8). Nothing runs unless --execute is given.
+
+    python cd002.py                 # prints the registered plan, integrates nothing
+    python cd002.py --execute       # runs the full registered protocol
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+from datetime import datetime, timezone
+
+import numpy as np
+
+from cdsim.core import (
+    PHASE_TOL,
+    STEP_SIZES,
+    TWO_PI,
+    circular_distance,
+    environment,
+    potential,
+    relax,
+    state_record,
+    write_json,
+)
+
+# Registered system and families (v1 sections 3 and 4).
+N = 10
+K = np.ones(N)
+FAMILIES = {"A": 1, "B2": 2, "B3": 3, "B4": 4, "C": 5}
+NONADJACENT_NONOPPOSITE = ("B2", "B3", "B4")
+AMPLITUDES_DEG = [d for d in range(-179, 180) if d != 0]  # 358 nonzero settings
+assert len(AMPLITUDES_DEG) == 358
+
+# Two-twist target potential, U = N (1 - cos(2 pi * 2 / N)) (v1 section 5: about 6.90983).
+U_TARGET = N * (1.0 - math.cos(TWO_PI * 2 / N))
+
+SYNC = "synchronization"
+UNIFORM = "verified_nonzero_uniform_winding"
+NONUNIFORM = "settled_nonuniform_stationary"
+UNRESOLVED = "unresolved"
+
+
+def initial_state(k: int, d_rad: float):
+    """All phases zero, then -d at oscillator 0 and +d at oscillator k (v1 section 4)."""
+    theta = np.zeros(N)
+    theta[0] -= d_rad
+    theta[k] += d_rad
+    return theta
+
+
+def reflection(k: int):
+    """The map theta'_j = -theta_{k-j} (indices mod N), which preserves the start and the equations."""
+    idx = np.array([(k - j) % N for j in range(N)])
+
+    def error(theta):
+        return float(np.max(circular_distance(theta, -theta[idx])))
+
+    def project(theta):
+        return 0.5 * (theta - theta[idx])
+
+    return error, project
+
+
+def classify_state(rec: dict) -> dict:
+    """Amendment 01, amendment to section 9: classification of one integration."""
+    if not rec["settled"]:
+        return {"class": UNRESOLVED, "winding": None}
+    w = rec["winding"]
+    diffs = np.array(rec["final_wrapped_differences"])
+    if np.all(np.abs(diffs) <= PHASE_TOL):
+        return {"class": SYNC, "winding": 0}
+    if w != 0 and np.all(circular_distance(diffs, TWO_PI * w / N) <= PHASE_TOL):
+        return {"class": UNIFORM, "winding": w}
+    return {"class": NONUNIFORM, "winding": w}
+
+
+def run_trial(family: str, d_deg: int, *, symmetry_enforced: bool = False) -> dict:
+    k = FAMILIES[family]
+    d = math.radians(d_deg)
+    err, proj = reflection(k)
+    start = initial_state(k, d)
+    trial = {"family": family, "pair": [0, k], "d_deg": d_deg,
+             "initial_potential": potential(start, K), "symmetry_enforced": symmetry_enforced,
+             "integrations": {}}
+    classes = []
+    for h in STEP_SIZES:
+        rel = relax(start, K, h, reflection_error=err, project=proj if symmetry_enforced else None)
+        rec = state_record(rel, K)
+        rec.update(classify_state(rec))
+        trial["integrations"][str(h)] = rec
+        classes.append((rec["class"], rec["winding"]))
+    if any(c == UNRESOLVED for c, _ in classes):
+        trial.update(classification=UNRESOLVED, reason="nonconvergence")
+    elif classes[0] != classes[1]:
+        trial.update(classification=UNRESOLVED, reason="step_size_disagreement")
+    else:
+        trial.update(classification=classes[0][0], winding=classes[0][1])
+    return trial
+
+
+def implementation_checks(trial: dict) -> list:
+    """Failed implementation checks for one trial (v1 section 6, Amendment 01, Addendum 01 section 7)."""
+    fails = []
+    fam = trial["family"]
+    integ = trial["integrations"]
+    if set(integ) != {str(h) for h in STEP_SIZES}:
+        fails.append("step_size_verification_missing_integration")
+    settled = [r for r in integ.values() if r["settled"]]
+    if fam == "A" and any(abs(r["winding"]) == 2 for r in settled):
+        fails.append("restriction_A_winding_2_reached")
+    if fam == "C" and any(r["class"] == UNIFORM for r in settled):
+        fails.append("restriction_B_family_C_nonzero_uniform_winding")
+    if fam in ("B2", "B3", "B4", "C") and any(r["class"] != SYNC for r in settled):
+        fails.append("addendum_01_section_7_settled_other_than_synchronization")
+    return fails
+
+
+def primary_verdict(pairs) -> str:
+    """Amendment 01, amendment to section 10. pairs is a list of (B class, C class)."""
+    if any(b == UNIFORM and c == SYNC for b, c in pairs):
+        return "supported"
+    if any(b in (UNIFORM, UNRESOLVED) and c in (SYNC, UNRESOLVED) and UNRESOLVED in (b, c) for b, c in pairs):
+        return "inconclusive"
+    return "unsupported"
+
+
+def secondary_verdict(eligible) -> str:
+    """Amendment 01, amendment to section 8. eligible is a list of (class, winding)."""
+    if any(c == UNIFORM and abs(w) == 2 for c, w in eligible):
+        return "supported"
+    if any(c == UNRESOLVED for c, _ in eligible):
+        return "inconclusive"
+    return "unsupported"
+
+
+def score(trials: dict, failed: set) -> dict:
+    """Score both predictions. trials maps (family, d) -> trial; failed holds keys of trials
+    with a failed implementation check, which are treated as unresolved (Amendment 01;
+    Addendum 01 section 7). Under Amendment 02 a verdict is withheld if those trials could
+    change it: the verdict is computed with each failed trial set to its most favorable
+    and its least favorable classification, and withheld if the two differ."""
+
+    def cls(key, mode):
+        t = trials[key]
+        if key in failed:
+            if mode == "as_unresolved":
+                return UNRESOLVED, None
+            fam = key[0]
+            if mode == "best":
+                return (SYNC, 0) if fam == "C" else (UNIFORM, 2)
+            return NONUNIFORM, None
+        return t["classification"], t.get("winding")
+
+    def verdicts(mode):
+        pairs = [(cls((f, d), mode)[0], cls(("C", d), mode)[0])
+                 for f in NONADJACENT_NONOPPOSITE for d in AMPLITUDES_DEG]
+        eligible = [cls((f, d), mode) for f in NONADJACENT_NONOPPOSITE for d in AMPLITUDES_DEG
+                    if trials[(f, d)]["initial_potential"] > U_TARGET]
+        return primary_verdict(pairs), secondary_verdict(eligible), len(eligible)
+
+    p_nom, s_nom, n_elig = verdicts("as_unresolved")
+    p_hi, s_hi, _ = verdicts("best")
+    p_lo, s_lo, _ = verdicts("worst")
+    out = {
+        "primary": {"verdict": p_nom},
+        "secondary": {"verdict": s_nom, "eligible_trials": n_elig, "U_target": U_TARGET},
+    }
+    if failed and p_hi != p_lo:
+        out["primary"] = {"verdict": "withheld", "reason": "a failed implementation check could change it (Amendment 02)"}
+    if failed and s_hi != s_lo:
+        out["secondary"].update(verdict="withheld", reason="a failed implementation check could change it (Amendment 02)")
+    return out
+
+
+def secondary_outcomes(trials: dict) -> dict:
+    """v1 section 11, computed from resolved trials. Raw records hold everything else."""
+    out = {}
+    for fam in FAMILIES:
+        ts = [trials[(fam, d)] for d in AMPLITUDES_DEG]
+        resolved = [t for t in ts if t["classification"] != UNRESOLVED]
+        dest = {}
+        for t in resolved:
+            key = f"{t['classification']}:{t.get('winding')}"
+            cur = dest.setdefault(key, {"min_abs_d_deg": None, "min_initial_potential": None, "count": 0})
+            cur["count"] += 1
+            a = abs(t["d_deg"])
+            cur["min_abs_d_deg"] = a if cur["min_abs_d_deg"] is None else min(cur["min_abs_d_deg"], a)
+            u = t["initial_potential"]
+            cur["min_initial_potential"] = u if cur["min_initial_potential"] is None else min(cur["min_initial_potential"], u)
+        out[fam] = {
+            "distinct_windings": sorted({t["winding"] for t in resolved if t.get("winding") is not None}),
+            "destinations": dest,
+            "fraction_changing_winding": f"{sum(1 for t in resolved if t.get('winding'))}/{len(ts)}",
+            "unresolved": len(ts) - len(resolved),
+            "step_size_disagreements": sum(1 for t in ts if t.get("reason") == "step_size_disagreement"),
+            "max_reflection_error": max(r["max_reflection_error"] for t in ts for r in t["integrations"].values()),
+        }
+    return out
+
+
+def zero_control() -> dict:
+    """Zero-displacement control (v1 section 4): the start is complete synchronization."""
+    rec = {"kind": "zero_control", "integrations": {}}
+    ok = True
+    for h in STEP_SIZES:
+        rel = relax(np.zeros(N), K, h)
+        s = state_record(rel, K)
+        rec["integrations"][str(h)] = s
+        ok = ok and s["settled"] and s["synchronized"]
+    rec["remains_synchronized"] = ok
+    return rec
+
+
+def plan() -> str:
+    n = len(FAMILIES) * len(AMPLITUDES_DEG)
+    return (f"CD-002 registered plan: {n} trials ({len(FAMILIES)} families x {len(AMPLITUDES_DEG)} amplitudes) "
+            f"and one zero-displacement control; each at step sizes {STEP_SIZES}. "
+            f"Symmetry-enforced verification runs only for a Family C trial that reaches a nonzero uniform winding.")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--execute", action="store_true", help="run the registered protocol")
+    ap.add_argument("--output", default=None, help="output directory (default: results/CD-002/run-<UTC time>)")
+    args = ap.parse_args()
+    print(plan())
+    if not args.execute:
+        print("Nothing was integrated. Pass --execute to run.")
+        return
+
+    repo = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out_dir = args.output or os.path.join(repo, "results", "CD-002", f"run-{stamp}")
+    os.makedirs(out_dir, exist_ok=False)
+    write_json(os.path.join(out_dir, "environment.json"), environment())
+
+    trials, failed, check_log = {}, set(), []
+    raw_path = os.path.join(out_dir, "raw_trials.jsonl")
+    with open(raw_path, "w", encoding="utf-8") as raw:
+        z = zero_control()
+        raw.write(json.dumps(z) + "\n")
+        for fam in FAMILIES:
+            for d in AMPLITUDES_DEG:
+                t = run_trial(fam, d)
+                t["kind"] = "trial"
+                fails = implementation_checks(t)
+                t["failed_implementation_checks"] = fails
+                if "restriction_B_family_C_nonzero_uniform_winding" in fails:
+                    # v1 section 9: symmetry-enforced verification before interpreting the violation.
+                    v = run_trial(fam, d, symmetry_enforced=True)
+                    t["symmetry_enforced_verification"] = v
+                if fails:
+                    failed.add((fam, d))
+                    check_log.append({"family": fam, "d_deg": d, "checks": fails})
+                raw.write(json.dumps(t) + "\n")
+                trials[(fam, d)] = t
+
+    summary = {
+        "protocol": "CD-002 v1 as amended by Amendments 01 and 02, with Analytical Addendum 01 sections 7 and 8",
+        "scoring": score(trials, failed),
+        "failed_implementation_checks": check_log,
+        "note_on_failed_checks": ("Trials listed here are treated as unresolved until each failure is "
+                                  "investigated, resolved and documented. Raw results are kept in full."),
+        "zero_control_remains_synchronized": z["remains_synchronized"],
+        "secondary_outcomes": secondary_outcomes(trials),
+        "raw_results": os.path.basename(raw_path),
+    }
+    write_json(os.path.join(out_dir, "summary.json"), summary)
+    print(f"Wrote {out_dir}")
+
+
+if __name__ == "__main__":
+    main()
