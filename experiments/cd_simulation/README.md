@@ -5,7 +5,7 @@
 This code implements the registered protocols as they stand in `preregistrations/`:
 
 - `cd001.py` — CD-001 v1 (tag `CD-001-preregistration`) with CD-001 Amendment 01.
-- `cd002.py` — CD-002 v1 (tag `CD-002-preregistration`) with Amendments 01 and 02 and Analytical Addendum 01, sections 7 and 8.
+- `cd002.py` — CD-002 v1 (tag `CD-002-preregistration`) with Amendments 01, 02 and 03 and Analytical Addendum 01, sections 7 and 8.
 - `cdsim/core.py` — the shared model, fourth-order Runge–Kutta step, settling test, winding number, potential and environment record.
 
 No registered parameter can be changed from the command line. Without `--execute`, each script prints its registered plan and integrates nothing. Abbreviated options are switched off, so only the full `--execute` flag starts a run.
@@ -42,6 +42,6 @@ The registrations leave these details open. Each is a choice made in this code, 
 15. **Weighted potential** — U = Σ Kₑ(1 − cos Δₑ), so for CD-001 the weak edge carries its reduced coupling. CD-002 has every Kₑ = 1.
 16. **CD-001 secondary reporting** — a verified outbound transition (settled, with the same signed nonzero winding at both step sizes) counts toward outbound transition coverage and accessible windings even when its return is unresolved. Returns are reported as restored, settled but not restored, or unresolved. Conditional return coverage is restored returns over every verified outbound transition, including those whose return is unresolved. Primary scoring is unchanged.
 17. **CD-002 secondary reporting** — a trial with a failed implementation check is listed as pending investigation, with its computed classification and winding beside it, and is not counted as a resolved destination.
-18. **CD-002 zero-displacement control** — CD-002 v1 registers the control but states no rule for a failed one. The code reports a failure in `summary.json` and prints a warning, and it changes no verdict. Every trial uses the same numerical core as the control, so a failure would point to a fault in the shared implementation. How a failure should affect the verdicts is a decision for the principal investigator before any run.
+18. **CD-002 zero-displacement control** — implements CD-002 Amendment 03. At each step size the control is integrated and checked at every grid point from t = 0 through t = 500 inclusive, however early it first settles. It records the first time the settling criterion is met, the largest absolute wrapped neighboring phase difference over the whole interval and the first time that difference exceeds 10⁻⁶, if it does. A missing integration, a nonfinite value, any exceedance or no settlement is a failure. A failure at either step size withholds both CD-002 verdicts. Ordinary trials still stop at their first settlement. CD-001 is unchanged.
 
 No license has been assigned to this code. That decision is the principal investigator's.

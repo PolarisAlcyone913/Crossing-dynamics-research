@@ -1,7 +1,7 @@
 """CD-002: Intervention Geometry, Symmetry and the Expansion of Reachable Sets.
 
-Implements CD-002 v1 (tag CD-002-preregistration) as amended by Amendment 01 and
-Amendment 02, with the verification requirements of Analytical Addendum 01
+Implements CD-002 v1 (tag CD-002-preregistration) as amended by Amendments 01, 02
+and 03, with the verification requirements of Analytical Addendum 01
 (sections 7 and 8). Nothing runs unless --execute is given.
 
     python cd002.py                 # prints the registered plan, integrates nothing
@@ -19,14 +19,20 @@ from datetime import datetime, timezone
 import numpy as np
 
 from cdsim.core import (
+    MAX_TIME,
     PHASE_TOL,
+    SETTLE_VELOCITY,
+    SETTLE_WINDOW,
     STEP_SIZES,
     TWO_PI,
     circular_distance,
     environment,
     potential,
     relax,
+    rk4_step,
     state_record,
+    velocity,
+    wrapped_differences,
     write_json,
 )
 
@@ -41,12 +47,15 @@ assert len(AMPLITUDES_DEG) == 358
 # Two-twist target potential, U = N (1 - cos(2 pi * 2 / N)) (v1 section 5: about 6.90983).
 U_TARGET = N * (1.0 - math.cos(TWO_PI * 2 / N))
 
-# CD-002 v1 registers zero-displacement controls (section 4) but no rule for a failed one.
+# CD-002 Amendment 03: the zero-displacement control must pass at both step sizes, staying
+# synchronized at every computed time point from t = 0 through t = 500; a failure at either
+# step size withholds both prediction verdicts.
 ZERO_CONTROL_NOTE = (
-    "CD-002 v1 registers zero-displacement controls but states no rule for a failed one. "
-    "Every trial uses the same numerical core as this control, so a failure would point to a "
-    "fault in the shared implementation. The code reports the failure and changes no verdict; "
-    "how a failure affects verdicts is for the principal investigator to decide."
+    "Under CD-002 Amendment 03 the zero-displacement control must pass at both step sizes: "
+    "every wrapped neighboring phase difference within 1e-6 radians of zero at every computed "
+    "time point from t = 0 through t = 500, and the v1 section 9 settling criterion met. A missing "
+    "integration or a nonfinite value is a failure. A failure at either step size withholds both "
+    "prediction verdicts until it is investigated, resolved and documented. Raw results are kept in full."
 )
 
 SYNC = "synchronization"
@@ -178,7 +187,7 @@ def secondary_verdict(eligible) -> str:
     return "unsupported"
 
 
-def score(trials: dict, failed: set) -> dict:
+def score(trials: dict, failed: set, zero_control_passed: bool) -> dict:
     """Score both predictions. trials maps (family, d) -> trial; failed holds keys of trials
     with a failed implementation check, which are treated as unresolved (Amendment 01;
     Addendum 01 section 7). Under Amendment 02 a verdict is withheld if those trials could
@@ -214,6 +223,12 @@ def score(trials: dict, failed: set) -> dict:
         out["primary"] = {"verdict": "withheld", "reason": "a failed implementation check could change it (Amendment 02)"}
     if failed and s_hi != s_lo:
         out["secondary"].update(verdict="withheld", reason="a failed implementation check could change it (Amendment 02)")
+    if not zero_control_passed:
+        # Amendment 03: withheld whether or not the failure could change either verdict.
+        reason = "the zero-displacement control failed (Amendment 03)"
+        out["primary"] = {"verdict": "withheld", "reason": reason}
+        out["secondary"] = {"verdict": "withheld", "reason": reason,
+                            "eligible_trials": n_elig, "U_target": U_TARGET}
     return out
 
 
@@ -256,16 +271,69 @@ def secondary_outcomes(trials: dict, failed: set) -> dict:
     return out
 
 
+def monitor_zero_control(h: float) -> dict:
+    """One integration of the zero-displacement control under Amendment 03.
+
+    Unlike an ordinary trial, the control does not stop when it settles: it is integrated
+    and checked at every grid point from t = 0 through t = 500 inclusive. The first time
+    the v1 section 9 settling criterion is met is recorded separately, using the same
+    grid-point rule as ordinary trials (cdsim.core.relax)."""
+    n_max = int(round(MAX_TIME / h))
+    n_window = int(round(SETTLE_WINDOW / h))
+    theta = np.zeros(N)
+    run = 0
+    settle_t_end = settle_t_window_start = None
+    max_abs_diff = 0.0
+    first_violation_t = None
+    nonfinite_t = None
+    last_n = 0
+    for n in range(n_max + 1):
+        last_n = n
+        k1 = velocity(theta, K)
+        if not (np.all(np.isfinite(theta)) and np.all(np.isfinite(k1))):
+            nonfinite_t = n * h
+            break
+        diff = float(np.max(np.abs(wrapped_differences(theta))))
+        max_abs_diff = max(max_abs_diff, diff)
+        if diff > PHASE_TOL and first_violation_t is None:
+            first_violation_t = n * h
+        if float(np.max(np.abs(k1))) < SETTLE_VELOCITY:
+            run += 1
+            if run >= n_window + 1 and settle_t_end is None:
+                settle_t_end, settle_t_window_start = n * h, (n - n_window) * h
+        else:
+            run = 0
+        if n == n_max:
+            break
+        theta = rk4_step(theta, K, h, k1)
+    completed = nonfinite_t is None and last_n == n_max
+    passed = completed and first_violation_t is None and settle_t_end is not None
+    return {
+        "h": h,
+        "monitored_through_t": last_n * h,
+        "completed_full_interval": completed,
+        "first_settlement_t_end": settle_t_end,
+        "first_settlement_t_window_start": settle_t_window_start,
+        "max_abs_wrapped_difference": max_abs_diff,
+        "first_violation_t": first_violation_t,
+        "first_nonfinite_t": nonfinite_t,
+        "final_phases": [float(x) for x in theta],
+        "passed": passed,
+    }
+
+
+def zero_control_passed(rec: dict) -> bool:
+    """Amendment 03: both registered step sizes present, and each integration passed."""
+    integ = rec.get("integrations", {})
+    return set(integ) == {str(h) for h in STEP_SIZES} and all(i["passed"] for i in integ.values())
+
+
 def zero_control() -> dict:
-    """Zero-displacement control (v1 section 4): the start is complete synchronization."""
+    """Zero-displacement control (v1 section 4; Amendment 03): the start is complete synchronization."""
     rec = {"kind": "zero_control", "integrations": {}}
-    ok = True
     for h in STEP_SIZES:
-        rel = relax(np.zeros(N), K, h)
-        s = state_record(rel, K)
-        rec["integrations"][str(h)] = s
-        ok = ok and s["settled"] and s["synchronized"]
-    rec["remains_synchronized"] = ok
+        rec["integrations"][str(h)] = monitor_zero_control(h)
+    rec["passed"] = zero_control_passed(rec)
     return rec
 
 
@@ -316,22 +384,23 @@ def main():
                 trials[(fam, d)] = t
 
     summary = {
-        "protocol": "CD-002 v1 as amended by Amendments 01 and 02, with Analytical Addendum 01 sections 7 and 8",
-        "scoring": score(trials, failed),
+        "protocol": "CD-002 v1 as amended by Amendments 01, 02 and 03, with Analytical Addendum 01 sections 7 and 8",
+        "scoring": score(trials, failed, z["passed"]),
         "failed_implementation_checks": check_log,
         "note_on_failed_checks": ("Trials listed here are treated as unresolved until each failure is "
                                   "investigated, resolved and documented. Raw results are kept in full."),
         "zero_control": {
-            "remains_synchronized": z["remains_synchronized"],
+            "passed": z["passed"],
+            "integrations": z["integrations"],
             "note": ZERO_CONTROL_NOTE,
         },
         "secondary_outcomes": secondary_outcomes(trials, failed),
         "raw_results": os.path.basename(raw_path),
     }
     write_json(os.path.join(out_dir, "summary.json"), summary)
-    if not z["remains_synchronized"]:
-        print("WARNING: the zero-displacement control did not remain synchronized. "
-              "See zero_control in summary.json before reading any verdict.")
+    if not z["passed"]:
+        print("WARNING: the zero-displacement control failed. Both CD-002 verdicts are withheld "
+              "(Amendment 03). See zero_control in summary.json.")
     print(f"Wrote {out_dir}")
 
 
