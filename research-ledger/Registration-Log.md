@@ -45,4 +45,8 @@ No experiment had been run and no experimental results existed when either proto
 
 ## Amendments
 
-None.
+| Amendment | Amends | Date | Results available when written |
+|---|---|---|---|
+| [CD-002 Amendment 01: Scoring of the Primary and Secondary Predictions](../preregistrations/CD-002-Amendment-01-2026-12-17.md) | CD-002 v1 §§8–10 (scoring rules only; interventions and success criteria unchanged) | 2026-12-17 | None. No CD-002 runs or results existed. |
+
+The amendment was added in its own commit, after both v1 releases were published. The v1 protocols, tags and releases are unchanged.
