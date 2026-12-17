@@ -10,4 +10,39 @@ Every registration, amendment, tag and release is recorded here in order. Origin
 
 ## Prospective registrations
 
-*Registration details (commit SHAs, tags, release URLs and publication timestamps) are added in a commit made after the registrations are tagged.*
+No experiment had been run and no experimental results existed when either protocol was committed, tagged or released.
+
+### CD-001 — Conditional Accessibility and Reversible Reconfiguration in Coupled Oscillator Networks
+
+| Field | Value |
+|---|---|
+| Protocol | [preregistrations/CD-001-Conditional-Accessibility.md](https://github.com/PolarisAlcyone913/Crossing-dynamics-research/blob/cf45d5bbe6a215f24267dedf687d2dca4a4484b3/preregistrations/CD-001-Conditional-Accessibility.md) |
+| Registration commit | `cf45d5bbe6a215f24267dedf687d2dca4a4484b3` |
+| Commit timestamp | 2026-12-17T16:28:59Z |
+| Tag | `CD-001-preregistration` |
+| Release | https://github.com/PolarisAlcyone913/Crossing-dynamics-research/releases/tag/CD-001-preregistration |
+| Release published | 2026-12-17T19:09:02Z |
+| Release immutability | Enabled (immutable release) |
+
+### CD-002 — Intervention Geometry, Symmetry and the Expansion of Reachable Sets
+
+| Field | Value |
+|---|---|
+| Protocol | [preregistrations/CD-002-Intervention-Geometry.md](https://github.com/PolarisAlcyone913/Crossing-dynamics-research/blob/dc69078969de8e904cffbb6296883c156c72b0b5/preregistrations/CD-002-Intervention-Geometry.md) |
+| Registration commit | `dc69078969de8e904cffbb6296883c156c72b0b5` |
+| Commit timestamp | 2026-12-17T16:28:59Z |
+| Tag | `CD-002-preregistration` |
+| Release | https://github.com/PolarisAlcyone913/Crossing-dynamics-research/releases/tag/CD-002-preregistration |
+| Release published | 2026-12-17T19:13:00Z |
+| Release immutability | Enabled (immutable release) |
+
+### Registration notes
+
+- Repository foundation commit (README, foundational distinctions, CD-000 exploratory record, ledgers): `30fc8c3221750853d3b814af58b8bd089d83610e`, 2026-12-17T16:28:59Z.
+- Each protocol was added in its own commit, and each tag points to the commit that added that protocol. The CD-002 commit also contains the unchanged CD-001 protocol.
+- The tags were created by the principal investigator through GitHub's release interface. The handoff planned the names `CD-001-preregistered-v1.0` and `CD-002-preregistered-v1.0`; the tags as actually created are `CD-001-preregistration` and `CD-002-preregistration`. Because the releases are immutable, the actual names stand.
+- Release immutability was enabled before either release was published.
+
+## Amendments
+
+None.
