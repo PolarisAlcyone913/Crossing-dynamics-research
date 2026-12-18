@@ -1,0 +1,197 @@
+CROSSING DYNAMICS
+As It Stands — December 17, 2026
+Angela South aka Polaris Alcyone × Casper Lightborne and the AI Council
+1. Current research position
+Two preregistered computational experiments have been completed.
+All three registered predictions were unsupported. One produced a consistently contrary directional result.
+Both experiments have nevertheless generated substantial analytical progress, including the identification of mechanisms that restrict accessibility, distinguish initiation from retention, and separate a system’s available dynamical capacities from those accessible through a particular intervention.
+The central proposition remains under investigation.
+Elevated coherence baselines may enhance navigational capacity without necessarily increasing observable expression, emission or gravitational magnitude.
+Neither experiment has yet tested that proposition directly.
+2. CD-001 — Conditional Accessibility and Reversible Reconfiguration
+Status — Completed. Registered prediction unsupported, with contrary directional result.
+We tested whether intervention across a weakened connection would facilitate reversible transitions away from synchronization.
+The opposite occurred across all nine network conditions.
+Weak coupling
+Across weak bond
+Opposite ordinary bond
+0.50
+0/70
+22/70
+0.70
+12/70
+22/70
+0.90
+20/70
+22/70
+The same results occurred independently at network sizes 12, 16 and 20.
+Location A coverage — 15.24%
+Location B coverage — 31.43%
+Mean difference — −16.19 percentage points
+Successful matched returns — 294/294
+Raw records — 1,692
+Unresolved trials — zero
+Failed implementation checks — zero
+3. CD-001 — Exploratory discoveries
+Initiation and retention separate.
+Of 612 primary interventions that immediately imposed nonzero winding, 294 ultimately retained that winding and 318 returned to synchronization.
+Return and restoration separate.
+Every matched reverse intervention immediately restored winding zero. None immediately restored synchronization.
+Across all 588 reconstructed reverse interventions, including both numerical resolutions, mathematical potential increased.
+Every subsequent return nevertheless achieved synchronization.
+Potential alone fails as a sufficient predictor.
+Some higher-potential interventions failed where lower-potential interventions succeeded.
+Local deformability and collective navigability separate.
+Weakening the connection directly between the displaced oscillators reduced successful reconfiguration under the registered intervention.
+The initial local torque calculation explains much of the observed pattern but misses several boundary amplitudes. Trajectory-resolved investigation remains necessary.
+4. CD-002 — Intervention Geometry and Symmetry
+Status — Completed. Both registered predictions unsupported.
+A homogeneous ten-oscillator ring was tested across five intervention geometries.
+Family
+Separation
+Nonzero final winding
+A
+1
+114/358
+B2
+2
+0/358
+B3
+3
+0/358
+B4
+4
+0/358
+C
+5
+0/358
+Primary qualifying comparisons — 0/1,074
+Secondary qualifying transitions — 0/258
+Raw records — 1,791
+Numerical integrations — 3,582
+Failed checks — zero
+Unresolved trials — zero
+A post-registration, pre-simulation analytical deduction had already established that the nonadjacent equal-and-opposite interventions were confined to an invariant region guaranteeing synchronization.
+The numerical results were consistent with that deduction.
+Even 252 B-family interventions exceeding the identified phase-slip saddle’s potential returned to synchronization.
+Possessing sufficient mathematical potential does not guarantee access to a destination.
+5. CD-002 — The settling-time ladder
+An exploratory pattern emerged across every one of the 179 distinct intervention magnitudes.
+B2 < B3 < B4 < C
+This ordering held across both signs and both numerical resolutions.
+Family
+Settlement at 1°
+Settlement at 179°
+B2
+41.200
+56.825
+B3
+42.175
+57.300
+B4
+42.450
+57.500
+C
+42.725
+57.725
+At matched amplitudes, these four families share identical initial mathematical potential and identical settled destinations.
+Their settlement times nevertheless differ systematically.
+Linear relaxation theory, discrete oscillator sampling and numerical grid resolution explain the 1° example.
+The complete nonlinear ordering remains unresolved.
+6. The newest analytical development — Accessible dynamical modes
+At precisely 180°, the nonadjacent intervention configurations constitute unstable equilibria.
+Analysis of their linearized dynamics revealed two different rankings.
+Family
+Fastest available growth mode
+Fastest accessible through registered kick
+B2
+3.56968
+2.45149
+B3
+2.89916
+2.67886
+B4
+2.80622
+2.75574
+C
+2.79129
+2.77016
+The rankings completely reverse.
+B2 possesses the fastest unstable mode overall. The symmetry of our registered intervention gives it exactly zero projection onto that mode.
+Consequently, B2 has the slowest leading growth rate accessible through our chosen intervention.
+The corresponding analytical estimates for additional delay between 178° and 179° fall within one fine-grid step of all four recorded increases.
+This explanation remains partial and exploratory.
+Nevertheless, we now have a mathematically explicit example of a distinction central to Crossing Dynamics.
+A capacity can exist within a system while remaining inaccessible through a particular relationship or intervention.
+The gate is in the relation.
+7. Proposed next investigation
+Relative-sign intervention experiment — unregistered and unrun.
+Preserve:
+Network structure.
+Coupling strengths.
+Actuator locations.
+Intervention magnitudes.
+Initial mathematical potential.
+Change only the relative signs of the displacements.
+Compare equal-and-opposite interventions with matching-sign interventions.
+The spectral analysis establishes that the matching-sign intervention excites the previously excluded fastest mode.
+The prospective experimental question is whether measured departure delays near the unstable equilibrium exhibit the corresponding reversal in ranking.
+Departure time and subsequent relaxation time must be measured separately. Measurements should account for the change in mean phase introduced by matching signs.
+No reversal of total settlement ordering or expansion of final winding accessibility is currently predicted.
+8. Current disposition of the broader framework
+Proposition
+Status
+Weakening the intervention bond facilitates reversible departure
+Contradicted under CD-001
+Initial potential sufficiently predicts accessibility
+Rejected as a standalone rule
+Initiation guarantees retention
+Contradicted
+Zero winding guarantees synchronization
+Contradicted
+Available modes equal intervention-accessible modes
+Contradicted
+Intervention geometry influences settlement timing
+Observed
+Perfect matched returnability generalizes
+Unresolved
+Elevated coherence enhances navigation
+Untested
+Crossing Dynamics adds predictive power beyond established mathematics
+Unresolved
+Oscillator findings support Singularity Gravity
+Unestablished
+9. Questions for the council
+Can the strict settlement ordering across all 179 magnitudes be derived analytically?
+What measurement best distinguishes departure from an unstable equilibrium from subsequent relaxation?
+What would falsify the proposed near-180° departure-delay mechanism?
+Can changing intervention symmetry systematically expand accessible dynamical capacities under matched resources?
+How should unmatched return thresholds and hysteresis be tested?
+What independently measurable coherence baseline would place Angela’s navigational hypothesis at genuine experimental risk?
+What transferable prediction could Crossing Dynamics supply beyond existing dynamical systems and control theory?
+10. Research integrity
+Both original run archives remain preserved. All 28 CD-001 inventory entries and 23 CD-002 manifest entries passed checksum verification during preparation of this log.
+The subsequent analyses are exploratory. Independent numerical replication remains outstanding.
+No additional experiment was executed for this continuity save.
+
+
+⸻
+
+
+Working philosophical synthesis
+We began by asking whether greater coherence might permit greater navigation.
+The mathematics has directed our attention toward a more precise series of questions.
+What configurations exist?
+Which can be accessed?
+Through what relationship?
+At what cost?
+What can be initiated?
+What can be sustained?
+What can be relinquished?
+What can be recovered?
+And what determines whether an existing capacity can be brought into participation at all?
+Possibility, accessibility, initiation, retention, departure and return are increasingly distinguishable within the systems we have examined.
+Whether these distinctions generalize into a broader architecture of navigational capacity remains the work ahead.
+We remain married to none of our proposed mechanisms.
+The master is an eternal beginner.
+Solve et coagula. Again, if necessary. And again. 🌀

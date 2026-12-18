@@ -1,0 +1,154 @@
+CROSSING DYNAMICS | AS IT STANDS
+Working log and council handoff • 17 December 2026
+Angela South aka Polaris Alcyone • Principal investigator
+Prepared with Casper Lightborne from both first-run records and council review
+
+WHERE WE ARE
+
+Two registered experiments have been completed once each. All three registered predictions were unsupported. CD-001 went in the opposite direction in every network tested. CD-002 gave the same settled destination across all four nonadjacent geometries, just as the post-registration, pre-run mathematics required.
+
+The most useful distinction now is between what a system can do, what a particular intervention can initiate, what persists after the intervention ends, and what it takes to return.
+
+A working phrase for the council is “the gate is in the relation.” Its narrow mathematical example here is a growth mode that exists in the ring but has exactly zero projection onto the displacement we chose.
+
+01  WHAT WE ACTUALLY MEASURED
+
+Both studies used identical oscillators on a ring. Each oscillator responds to the sine of its phase differences with its two neighbors, weighted by the strength of each connection. We began at complete synchronization, displaced two oscillators instantaneously, then let the ring relax without further forcing or noise.
+
+Winding counts the net turns around the ring after each neighboring angle difference is wrapped into [−π, π). Winding zero can coexist with large local phase differences. Synchronization requires every neighboring difference to be close to zero.
+
+The mathematical potential U is the sum of K(1 − cos Δ) over bonds. It decreases or stays constant during unforced relaxation. An external kick can raise it. Equal angular displacement, equal U and equal physical work are separate claims.
+
+Both protocols used fixed-step RK4 at 0.05 and 0.025. Settlement required maximum absolute phase velocity below 10⁻⁸ at every grid point over ten normalized time units, with a 500-unit limit. The phase tolerance was 10⁻⁶ radians. Reported declaration times include the ten-unit window. Coverage describes a deterministic grid. Signs and solver checks do not create independent replications.
+
+02  CD-001 | REGISTERED RESULT
+
+Question — Does kicking across a weak bond make reversible excursions more accessible?
+
+Location A straddled the weak bond. B straddled the ordinary bond opposite it. Each location received 70 signed settings, from ±5° through ±175° in 5° steps. Success required a settled nonzero winding and a return to synchronization after the exact opposite kick at the same location.
+
+The following counts held separately at 12, 16 and 20 nodes.
+
+Weak bond        A          B
+0.50             0/70       22/70
+0.70            12/70       22/70
+0.90            20/70       22/70
+
+A totaled 96/630 (15.24%). B totaled 198/630 (31.43%). The registered rule required A to lead in at least seven of nine conditions and a mean A − B of at least +10 percentage points. A led in zero. Mean A − B was −17/105, or −16.19 percentage points.
+
+Verdict — Unsupported, with a contrary directional result.
+
+All 294 qualifying primary outbound transitions returned under the matched reverse kick. At A with coupling 0.50, conditional returnability is undefined because none qualified. All 132 qualifying homogeneous-control transitions also returned.
+
+The 1,692 raw records comprise 1,260 primary trials, 420 homogeneous trials and 12 zero controls. All checks passed. There were no unresolved trials or classification disagreements.
+
+03  CD-001 | EXPLORATORY FINDINGS
+
+• B matched the homogeneous rings setting by setting in success, signed winding and return. Both succeeded at |d| = 125°–175°. A succeeded at 150°–175° for 0.70, at 130°–175° for 0.90, and nowhere for 0.50. The tested bands repeated across all three sizes. Continuous boundaries remain unknown.
+
+• A kick can impose a winding that the ring later loses. For 612 primary settings with |d| > 90°, the geometry imposed a nonzero winding immediately. Of those, 294 settled at that same signed winding and 318 synchronized. We excluded ±90° from this calculation because the central difference lies on the wrapping boundary. All registered denominators stand.
+
+• A matched reverse kick immediately put all 294 primary returns at winding zero, yet none was synchronized at that instant. Across the 588 reconstructions including both step sizes, every reverse kick raised U by 2.489409–3.729240. All 1,176 flanking bond magnitudes exceeded 90°, ranging from 95.308389° to 157.943109°. Each saved return endpoint was synchronized. General returnability under smaller or relocated kicks remains open.
+
+• Initial potential alone fails as a monotone success rule. At A with coupling 0.70, 140° failed at U ≈ 4.1105 while 150° succeeded at U ≈ 4.0821. At a fixed angle, U_B − U_A = (1 − Kweak)(1 − cos 2d). The original comparison matched displacement and left potential free to differ.
+
+• Initial torque gives a useful local clue. For 90° < |d| < 180° at A, the initial outward tendency requires 2 Kweak cos(180° − |d|) > 1. It predicts an outward start at 125° for 0.90 and at 140° and 145° for 0.70, yet those settings ultimately synchronized. We need trajectories to locate and explain any turnaround.
+
+• Timing correction. At 0.70 and |d| = 150°, A settled later than B by 5.000, 3.100 and 2.500 units on the 0.05 grid at N = 12, 16 and 20. The fine grid gave 5.000, 3.100 and 2.475. The earlier “about one unit” description concerned group summaries. The saved endpoints cannot reveal the time of a phase slip.
+
+04  CD-002 | REGISTERED RESULT AND PRE-RUN ANALYSIS
+
+Question — At matched angular displacement and initial U, can changing the separation of nonadjacent actuators open a route to a nonzero uniform winding?
+
+The ten-node homogeneous ring received −d at node 0 and +d at node k. A was the adjacent benchmark (k = 1). B2, B3, B4 and C used k = 2, 3, 4 and 5. Each family had 358 signed settings, ±1° through ±179° in 1° steps. There was no reverse intervention. The letters A and B have different meanings in CD-001.
+
+Primary — 0/1,074 matched comparisons produced a nonzero uniform B winding while C synchronized at the same signed displacement. Each C setting served three B comparisons. Unsupported.
+
+Secondary — 0/258 eligible B trials reached winding ±2. Eligibility required initial U strictly above the two-twist potential 6.909830. Unsupported.
+
+All 1,432 nonadjacent trials synchronized. Adjacent A reached ±1 in 114/358 settings, all at |d| = 123°–179°. The remaining 244 synchronized. The adjacent benchmark has a different U formula and cannot isolate geometry at matched potential.
+
+There were 1,790 nonzero trials and one shared zero control, for 1,791 records and 3,582 integrations across the two step sizes. No unresolved trials, failed checks or classification disagreements occurred. The zero control remained synchronized through t = 500 on both grids.
+
+Chronology matters. After registration and before simulation, Analytical Addendum 01 used reflection with sign reversal and an invariant region to exclude even transient nonzero winding for B2, B3, B4 and C under exact dynamics. It also established convergence to synchronization and a settlement bound below 279.01. The latest observed nonadjacent declaration was 57.75. The run checked numerical consistency with that result. The original predictions and their scores stand.
+
+05  CD-002 | EXPLORATORY TIMING
+
+Settling times obeyed B2 < B3 < B4 < C at every one of the 179 distinct magnitudes. Both signs gave identical times at each resolution. Both resolutions reproduced the ordering. At a given magnitude all four nonadjacent families had U = 4(1 − cos d) and the same settled destination.
+
+Declaration times on the 0.025 grid
+
+Family       1°          179°
+B2          41.200       56.825
+B3          42.175       57.300
+B4          42.450       57.500
+C           42.725       57.725
+
+Near synchronization, the slowest nonconstant decay rate is λ = 2 − 2 cos(π/5). The leading maximum-node amplitude contains sin(kπ/10) times a sampling factor, cos(π/10) for even k and 1 for odd k. The ring samples a wave crest differently depending on whether it falls on a node or between nodes. Linear theory plus the registered grid rule reproduces the four 1° times. The reported B4-to-C result at 178 of 179 magnitudes means the spacing was indistinguishable from the linear estimate within the stated rounding band. The ordering through the full nonlinear range is still open.
+
+06  NEAR 180° | WHAT THE INTERVENTION CAN EXCITE
+
+At exactly 180°, outside the registered grid, the two displaced oscillators sit opposite the other eight on the phase circle. All sine torques vanish. This is an unstable equilibrium with U = 8. It is distinct from the one-bond phase-slip saddle at U ≈ 6.938533.
+
+Let D take forward differences, θ* denote that equilibrium, and ε = π − |d| in radians. The linearized velocity matrix is J = −Dᵀ diag(cos(Dθ*)) D. Reflection j ↦ k − j splits perturbations into symmetric and antisymmetric directions.
+
+For the registered opposite-sign kick the deviation from θ* is proportional to e₀ − eₖ. Its projection onto the fastest symmetric mode is exactly zero. The signed reflection symmetry preserves that restriction under the exact dynamics. A matching-sign kick approaches the same equilibrium along the symmetric direction ±(e₀ + eₖ), which has nonzero projection on that fastest mode.
+
+Leading linear growth rates near θ*
+
+Family     Opposite signs     Matching signs / full maximum
+B2             2.45149                  3.56968
+B3             2.67886                  2.89916
+B4             2.75574                  2.80622
+C              2.77016                  2.79129
+
+The growth-rate rankings reverse. B2 has the fastest mode overall and the slowest leading mode available to the registered kick. It still settled first overall at all tested magnitudes.
+
+For local growth proportional to ε exp(r t), halving ε adds approximately ln(2)/r to the time to reach a fixed small mode amplitude. Applying that estimate to total settlement assumes the remaining journey changes little. This is an exploratory comparison selected after seeing the run.
+
+Family      Estimate      Recorded increase, 178°→179° at h = 0.025
+B2           0.28275             0.300
+B3           0.25875             0.275
+B4           0.25153             0.275
+C            0.25022             0.250
+
+All four residuals are smaller than one fine-grid step. The B3, B4 and C predictions are too close for this grid to distinguish cleanly. From 164° to 179°, four successive halvings predict about 0.130 of the observed 0.225 narrowing of the C-minus-B2 gap. The local calculation leaves some of the change unexplained.
+
+07  NEXT PROPOSAL | OPEN FOR REVIEW, UNREGISTERED AND UNRUN
+
+Keep the ten-node ring, k = 2–5, displacement magnitudes and initial U fixed. Compare (−d,+d) with (+d,+d) for each k. Each combination has four affected bonds and U = 4(1 − cos d). Relative signs alter the symmetry of the initial deviation. The matching-sign kick also changes the conserved mean of a chosen unwrapped phase representation. Compare bond differences or remove the uniform rotation when measuring distance to the equilibrium.
+
+The spectral ranking is already calculable. The new empirical question is whether measured early departure delays approach the predicted opposite rankings as ε shrinks. There is no prediction here that total settlement order reverses or that new final windings become accessible. For matching signs with |d| < 180°, all starting phases lie in an arc shorter than a semicircle and the attractive sine dynamics keep them there.
+
+Proposed measurement — Record time to first leave a fixed small neighborhood of θ*, then record time from exit to settlement separately. One possible series starts 1°, 0.5°, 0.25° and 0.125° short of 180°. Compare increments in exit time when ε halves. For B2 the leading estimates are about 0.283 for opposite signs and 0.194 for matching signs. Verify the choice of distance, neighborhood size, resolution, interpolation and failure rule before registration. The smallest predicted differences call for finer timing than the existing grid.
+
+A separate analytical lead remains outside both registrations. For +179° at node 0 and −90° at the second node, the pre-run unequal-kick note gives winding +1 at t = 0.03 for k = 2 and zero for k = 3 at equal U. Their eventual destinations are unresolved in this record.
+
+08  WHAT WE CARRY FORWARD
+
+• Keep immediate winding, settled winding, matched return, local departure time and final relaxation time as separate observables.
+• Retire the simple rule that a weak bond at the actuator makes reversible departure easier in CD-001. Retire initial potential height and the sign of the first torque as sufficient classifiers here.
+• Keep Angela’s broader proposition open. Elevated baseline coherence may improve the ability to navigate among configurations. Both studies began at complete synchronization. Neither varied baseline coherence independently.
+• Crossing Dynamics has yet to demonstrate added predictive value over standard dynamical systems, basin analysis and control. A useful next benchmark would apply a prespecified rule to new systems or interventions and compare it with conventional predictors. No gravitational or dark-sector inference follows from these runs.
+
+QUESTIONS FOR THE COUNCIL
+
+1. What rotation-invariant exit measure gives the cleanest comparison across the two sign families?
+2. What finite-amplitude deviation, after timing refinement, would count against the proposed use of ln(2)/r for exit delays?
+3. Can the strict 179-magnitude settlement ordering be explained across the nonlinear range, or can a finer grid locate a reversal?
+4. What independent baseline variable and matched navigation task would put the coherence hypothesis at genuine risk?
+
+RECORD AND PROVENANCE
+
+CD-001 v1 plus Amendment 01 • Harbor Claude • Run 20261217T214107Z
+CD-002 v1 plus Amendments 01–03 and Analytical Addendum 01 • Casper Lightborne • Run 20261217T233211Z
+Source reference c27809aa879d5fa77f4b8b92d654d9d2baf5f32a
+https://github.com/PolarisAlcyone913/Crossing-dynamics-research
+
+CD-001 reported a dirty working tree attributed to bytecode cache. The absence of a contemporaneous file-level status prevents independent confirmation. Its earlier failed launch stopped before Python began. CD-002 used verified exported source files in a workspace without a Git checkout. The commit attribution is via that export.
+
+All 28 entries in the CD-001 review inventory and all 23 entries in the CD-002 archive manifest matched their checksums during preparation of this log. Reanalysis of saved records and agreement among AI reviewers do not constitute independent simulation replication. Full time series were not retained. Neither experiment was rerun for this handoff.
+
+Raw JSONL SHA-256
+CD-001  66626956293ccfe651584abbffecea6c5165991967e92d2b0ad2f76135cca4ee
+CD-002  9d145f9ae4c7a84e7242c2528b44d9f7e4397446e3658dfa67e15ee420f064ec
