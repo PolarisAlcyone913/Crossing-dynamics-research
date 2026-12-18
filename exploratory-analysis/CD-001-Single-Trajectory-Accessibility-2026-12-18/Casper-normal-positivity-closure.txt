@@ -1,0 +1,32 @@
+Why the normal vector is positive
+
+At the saddle J, the reduced Jacobian is symmetric, with strictly positive neighboring off-diagonal entries.
+
+Its unique unstable eigenvector is therefore strictly positive by Perron–Frobenius. Because the Jacobian is symmetric, that eigenvector is also normal to the stable manifold at J.
+
+Now follow the critical post-kick trajectory toward J.
+
+Sufficiently close to the saddle, continuity gives a strictly positive normal to the local stable manifold.
+
+Transport that normal backward to the original critical state Q_0.
+
+If \Phi_L denotes the forward flow over a sufficiently long finite interval, the transported normal is
+
+\nu(0)=D\Phi_L(Q_0)^\mathsf{T}\nu(L).
+
+Our cooperative structure makes the forward variational matrix componentwise nonnegative, with strictly positive diagonal entries.
+
+Its transpose therefore maps a strictly positive vector to a strictly positive vector.
+
+Consequently,
+
+\boxed{\nu_1/\nu_0>0.}
+
+Which gives us the stronger bound
+
+\boxed{
+h_c'(T)>
+\cos h_0-\cos(2h_0)>0.
+}
+
+That is my proposed closure of the remaining sign argument, subject to Harbor’s independent scrutiny.

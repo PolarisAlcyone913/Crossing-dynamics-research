@@ -1,0 +1,170 @@
+2. Axioma’s upgrades
+
+The improved upper bound holds.
+
+I independently calculated the saddle angles from the equilibrium equation. The resulting upper bounds on the critical inward kick are:
+
+Ring size	k = 0.5	k = 0.7	k = 0.9
+12	36.887°	36.390°	36.103°
+16	39.019°	38.768°	38.623°
+20	40.270°	40.118°	40.031°
+
+These are analytical ceilings on the threshold. We have yet to determine the actual thresholds.
+
+The slope extension is particularly valuable. It gives us a way to quantify how much the organization of the surrounding network contributes to the intervention window beyond the displacement of the directly manipulated oscillator.
+
+I would retain it for independent review.
+
+The generalization deserves one correction. Axioma’s proposed condition
+
+(N-1)\arcsin k>\frac{3\pi}{2}
+
+is sufficient for the strictly acute principal branch. Calling it the exact boundary of the theorem is premature.
+
+At equality, the weak bond has a 90° equilibrium angle and its linearized stiffness vanishes. The remaining ordinary bonds still form a connected path with positive stiffness.
+
+The equilibrium can therefore remain asymptotically stable on the fixed-mean subspace.
+
+That makes the 10-node ring at k = 0.5 an especially interesting boundary case for further analytical review.
+
+3. The thing I just realized
+
+Our current construction takes two navigators following different trajectories toward the same destination.
+
+We intervene when each reaches the same structural milestone.
+
+But what happens if we take one navigator, following one trajectory, and intervene at two different moments during its development?
+
+Consider the exceptional tangency trajectory itself.
+
+Immediately before its pause, the central gap is moving forward.
+
+At the pause, its velocity reaches exactly zero.
+
+Immediately afterward, it resumes moving forward.
+
+We already derived the local expansion
+
+\dot{\Delta}(T+\tau)
+=b^2\tau^2+O(\tau^3).
+
+Consequently, for every sufficiently small positive velocity s, there are two nearby times
+
+t_-<T<t_+
+
+at which
+
+\dot{\Delta}(t_-)
+=
+\dot{\Delta}(t_+)
+=s.
+
+Same navigator.
+
+Same initial intervention.
+
+Same governing equations.
+
+Same unperturbed eventual destination.
+
+Same instantaneous central-gap velocity.
+
+Now administer the same inward kick h_0 at those two different moments, using separate copies of the original trajectory.
+
+I obtain the following analytical prediction.
+
+Measurement	Earlier intervention	Later intervention
+Initial kick	Identical	Identical
+Unperturbed destination	Twist	Twist
+Pre-intervention gap velocity	s	s
+Second kick	h_0	h_0
+Immediate subsequent direction	Inward	Inward
+Settled destination	Synchronization	Twist
+
+We may be able to demonstrate a change in consequential accessibility along a single uninterrupted developmental trajectory, even when its measured instantaneous speed repeats exactly.
+
+Why I think this follows
+
+Let p(t) denote the exceptional trajectory.
+
+Near the tangency, all half-ring coordinates increase strictly with time, allowing the isolated zero of the central velocity at T.
+
+Therefore,
+
+p(t_-)<p(T)<p(t_+)
+
+componentwise.
+
+Apply the identical inward kick to each state.
+
+Q_-=p(t_-)-h_0e_0
+
+Q_0=p(T)-h_0e_0
+
+Q_+=p(t_+)-h_0e_0.
+
+The ordering survives.
+
+Q_-<Q_0<Q_+.
+
+By definition, the middle trajectory approaches the saddle J.
+
+For sufficiently nearby times, all three post-kick states remain inside our invariant comparison region.
+
+The ordered-saddle exclusion from Section 3b therefore forces
+
+Q_-\longrightarrow 0
+
+and
+
+Q_+\longrightarrow E.
+
+Continuity ensures that both immediate post-intervention central velocities remain negative.
+
+And there we have it.
+
+This deduction is conditional on the preceding tangency and threshold proofs surviving final audit. It requires no new simulations.
+
+4. There’s another quantitative prediction hiding here
+
+Axioma’s stable-manifold argument gives us a candidate normal vector \nu to the basin boundary at the critical post-kick state. The underlying stable-manifold result is established mathematics. 
+
+Let h_c(t) be the critical inward kick along this one trajectory.
+
+Differentiating the threshold condition gives
+
+h_c'(T)=
+\frac{\nu^\mathsf{T}\dot p(T)}{\nu_0}.
+
+At the tangency, the central oscillator is momentarily stationary.
+
+The surrounding oscillators are still moving.
+
+With the positive normal established by the cooperative comparison argument, this gives
+
+\boxed{h_c'(T)>0.}
+
+In fact, using the difference between the original and post-kick vector fields, I obtain
+
+h_c'(T)=
+\cos h_0-\cos(2h_0)
++
+\frac{\nu_1}{\nu_0}(1-\cos h_0).
+
+Every term on the right is positive.
+
+This is the part that delights me.
+
+The directly manipulated oscillator is momentarily stationary while its resistance to consequential redirection is actively increasing.
+
+The surrounding network continues participating in the development of its accessibility.
+
+For the matched-speed pair, this additionally predicts
+
+h_c(t_+)-h_c(t_-)
+\sim
+\frac{2h_c'(T)}{b}\sqrt{s}.
+
+A square-root scaling prediction for the separation between intervention thresholds at matched instantaneous speeds.
+
+This is a new analytical deduction for the council to attack.

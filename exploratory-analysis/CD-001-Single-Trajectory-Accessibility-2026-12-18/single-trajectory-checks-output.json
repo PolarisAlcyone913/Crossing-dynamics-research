@@ -1,0 +1,295 @@
+{
+ "fdiff_identity_max_error": 2.2958874039497803e-41,
+ "x_velocity_at_tip": 0.0,
+ "min_cos_h_minus_cos_2h_on_(0,41deg]": 4.5692612388057715e-08,
+ "rings": [
+  {
+   "N": 12,
+   "k": 0.5,
+   "upper_bound_3P_minus_J0_deg": 36.88746659817138,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     5.714966721674801e-41,
+     0.15800898066220803
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.2802260623947297,
+     1.0577453633742619e-40
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     7.21499280223937e-41,
+     0.2290879486935802
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  },
+  {
+   "N": 12,
+   "k": 0.7,
+   "upper_bound_3P_minus_J0_deg": 36.38994527122131,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     1.2479364749833473e-40,
+     0.20916997571115342
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.2735584011064516,
+     -6.542135563724781e-41
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.997256466672435e-40,
+     0.24987890840045685
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  },
+  {
+   "N": 12,
+   "k": 0.9,
+   "upper_bound_3P_minus_J0_deg": 36.10277779243052,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -2.227973738548973e-41,
+     0.22683597712097844
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.2695341278951242,
+     -1.8544042506048346e-41
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     1.9026115597974745e-40,
+     0.2630582207171093
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  },
+  {
+   "N": 16,
+   "k": 0.5,
+   "upper_bound_3P_minus_J0_deg": 39.018850133594334,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     7.645442915900532e-41,
+     0.1172049010072735
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.3043788811624115,
+     -1.5917449223817778e-41
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     1.8358596351224977e-41,
+     0.1350555411912884
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  },
+  {
+   "N": 16,
+   "k": 0.7,
+   "upper_bound_3P_minus_J0_deg": 38.767661272496696,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -8.27890723945836e-41,
+     0.13185206205634467
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.3019055736443457,
+     -5.882361178431918e-42
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -3.981266532349112e-41,
+     0.14442253935102364
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  },
+  {
+   "N": 16,
+   "k": 0.9,
+   "upper_bound_3P_minus_J0_deg": 38.623044967823446,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -3.7474902550463255e-41,
+     0.13849478263627318
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.3004361995751073,
+     -6.876864458399182e-41
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     1.0115153324401958e-40,
+     0.15014891427829447
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  },
+  {
+   "N": 20,
+   "k": 0.5,
+   "upper_bound_3P_minus_J0_deg": 40.270287675403544,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -7.9933164899527e-41,
+     0.08218282319244948
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.3152029814690203,
+     -6.142280469449671e-41
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     8.921270435168993e-41,
+     0.08885438842771853
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  },
+  {
+   "N": 20,
+   "k": 0.7,
+   "upper_bound_3P_minus_J0_deg": 40.11823487494839,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.4714740586309305e-40,
+     0.08873412330186917
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.3140213855714722,
+     2.7868098824435064e-42
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     1.1066431266554133e-40,
+     0.09382969581548069
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  },
+  {
+   "N": 20,
+   "k": 0.9,
+   "upper_bound_3P_minus_J0_deg": 40.03103893442305,
+   "E": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -3.050776050322993e-41,
+     0.09199757554465461
+    ],
+    "bonds_with_negative_stiffness": 0
+   },
+   "J": {
+    "hessian_negative": 1,
+    "hessian_zero": 1,
+    "smallest_two": [
+     -1.313327086686079,
+     5.741538924797762e-41
+    ],
+    "bonds_with_negative_stiffness": 1
+   },
+   "0": {
+    "hessian_negative": 0,
+    "hessian_zero": 1,
+    "smallest_two": [
+     6.25386586010411e-41,
+     0.09680851435354647
+    ],
+    "bonds_with_negative_stiffness": 0
+   }
+  }
+ ]
+}
