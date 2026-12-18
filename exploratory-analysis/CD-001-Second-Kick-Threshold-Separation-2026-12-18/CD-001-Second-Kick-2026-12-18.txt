@@ -1,0 +1,150 @@
+CROSSING DYNAMICS  /  CD-001
+One common second kick, two different destinations
+18 December 2026  •  Exploratory mathematical draft for independent review
+Prepared for Angela South (Polaris Alcyone) by Casper Lightborne
+STATUS
+This is a proposed extension of the Location B tangency analysis. It concerns the exact continuous equations. The registered CD-001 run contained no such mid-trajectory kicks. This note reports no new simulations and changes no registered result.
+Axioma Gemini proposed separating the two return thresholds. Continuity by itself does not show that they differ. The new steps for review here are the ordering of the complete states at their separate event times, the classification of the possible equilibria after an inward kick, and the quantitative separation of the thresholds. The proof uses the tangency and principal-twist results in CD-001-Tangency.txt. It makes no priority claim.
+THE PREDICTION
+Take a fixed CD-001 ring at B. Use signed coordinates so the two initially kicked phases are −x and x. At each trajectory's own first 90° flank event take the nearby states with x = 135° − ε and x = 135° + ε. Call them P− and P+. P₀ is the exceptional state at x = 135°. The initial kick magnitudes that produce these states need not be evenly spaced.
+For sufficiently small ε > 0, both trajectories would reach the same one-turn twist without a second intervention. They have identical central-gap velocity at the event.
+• A small common outward kick of ε gives opposite immediate directions. Both paths still settle to the same twist.
+• There is a common finite inward kick h₀ for which both central gaps immediately shrink. P− then settles to synchronization and P+ to the one-turn twist.
+• More strongly, let h− and h+ be the critical inward kicks for P− and P+. I obtain
+      0 < h− < h₀ − ε < h₀ + ε < h+ < 45°.
+  Every inward kick in the closed interval [h₀ − ε, h₀ + ε] gives the destination split for small enough ε. The larger open interval (h−, h+) gives the split as well.
+Here h₀ is the critical inward kick for P₀ on that particular ring. The proof does not give its numerical value or a maximum admissible ε. At the critical kick itself a state tends to a saddle, a third outcome that must be scored separately. All kicks are matched in angular displacement. The two trajectories do not have matched full state, elapsed time or necessarily matched energy change.
+1  MODEL AND LOCAL ALGEBRA
+Use radians in all differentiations. Set P = π/4 and m = N/2. N is 12, 16 or 20 and k is 0.5, 0.7 or 0.9. The sign-reflected half-ring is p = (p₀, p₁, …, pₘ₋₁) = (x, y, z, …, w). The other half has the opposite phases in reverse order. The kicked bond is ordinary and the opposite edge has strength k. Write
+    b₀ = −sin(2x)
+    bᵢ = sin(pᵢ₋₁ − pᵢ)        for 1 ≤ i < m
+    bₘ = k sin(2w)
+    pᵢ′ = bᵢ − bᵢ₊₁           for 0 ≤ i < m.
+The central gap is Δ = 2x. The flank is f = x − y. At f = π/2 the offset is ξ = x − 3P. A signed kick κ adds κ to x and subtracts κ from its mirror. Only x changes in the half-ring. Immediately after the jump, the free velocity is
+    F(ξ,κ) = Δ′ = 2[cos(2ξ + 2κ) − cos κ].
+For ξ = ±ε, the common pre-kick velocity is −4 sin² ε. Near κ = 0, the post-kick signs differ precisely for 2ε/3 < |κ| < 2ε. At the endpoints one velocity is zero. These bounds are local because the trigonometric law is periodic. For κ = ε the velocities at P− and P+ are respectively +ε² and −15ε² to leading order. Their changes from the common initial velocity are +5ε² and −11ε² to leading order. The open basin of the twist contains both perturbed states for small ε.
+For an inward kick use κ = −h. At P₀,
+    F(0,−h) = 2(cos 2h − cos h) < 0
+    for 0 < h ≤ P.
+The remaining work is to compare settled destinations, not just these instantaneous velocities.
+2  WHY THE EVENT STATES ARE ORDERED
+This is the main step to challenge. A greater first kick advances x but initially delays the outer nodes when compared at the same elapsed time. We need an ordering at the two different 90° event times.
+Let d be the first kick, d* the tangency kick, T(d) the first f = π/2 event, and T = T(d*). Work along the exceptional approach until T. From the earlier proof, 120° < d* < 135°, x increases up to 3P, y increases up to P, and 0 ≤ z,…,w ≤ y. Set v = P − y and u = 3P − x. Then 0 ≤ u ≤ v/3 and f = π/2 + v − u. Write V = y′. On this interval,
+    V ≥ cos v − sin(P − v) ≥ a + b v,
+    a = 1 − 1/√2,
+    b = (√2 − 1)/P.
+The second inequality is the chord bound for the concave function on [0,P]. At T, the previous note's ceiling z ≤ (18/25)y² gives
+    0 < V(T) ≤ 1 − sin(P − (18/25)P²) < 0.67.
+For completeness, the ceiling starts strictly above z because 2(18/25)sin d* > 1. At contact the outward derivative bound reduces to
+    (1 + 2Cy)sin(y − Cy²)
+    ≤ 2Cy cos(P − y),
+    C = 18/25.
+Use sin s ≤ s and the chord lower bound 0.707 + 0.372y for cos(P − y). After division by y > 0 the sufficient quadratic is
+    0.01808 − 0.18432y + 1.0368y² > 0.
+All nodes farther than z have nonpositive derivative at the upper face if the same ceiling is applied to the full tail.
+2a  Bound the delay at a fixed elapsed time
+Define fixed-time derivatives X = ∂x/∂d and Zⱼ = −∂pⱼ/∂d for j ≥ 1, evaluated at d*. Put
+    c = −cos f = sin(v − u) ≥ 0,
+    ℓ = −2cos(2x) ≥ 0,
+    cⱼ = cos(pⱼ − pⱼ₊₁) ≥ 0
+    for 1 ≤ j ≤ m−2.
+Differentiation gives
+    X′  = ℓX + c(X + Z₁)
+    Z₁′ = c(X + Z₁) − c₁(Z₁ − Z₂).
+The remaining Z coordinates form a diffusion chain with coefficients cⱼ and a last-node loss 2k cos(2w)Zₘ₋₁. This loss coefficient is nonnegative because w ≤ P. The transformed system has nonnegative off-diagonal entries and starts at (1,0,…,0). Thus X ≥ 1 is nondecreasing and every Zⱼ ≥ 0.
+We also have Z₁ ≥ Z₂ ≥ … ≥ Zₘ₋₁. Indeed, the differences Hⱼ = Zⱼ − Zⱼ₊₁ start at zero. Each interior Hⱼ has derivative
+    cⱼ₋₁Hⱼ₋₁ − 2cⱼHⱼ + cⱼ₊₁Hⱼ₊₁.
+At the first and last positions replace the missing neighbor terms by c(X + Z₁) and 2k cos(2w)Zₘ₋₁ respectively. Both inputs are nonnegative.
+For r = Z₁/X, the two displayed equations give
+    r′ = c(1 − r²) − ℓr − c₁(Z₁ − Z₂)/X
+       ≤ c(1 − r²).
+Scalar comparison with r(0) = 0 yields
+    r(t) ≤ tanh(∫₀ᵗ c(s) ds).
+Since c ≤ v and v′ = −V,
+    ∫₀ᵀ c(t) dt ≤ ∫₀ᴾ v/(a+bv) dv
+                 = P/b − (a/b²) log(1+bP/a)
+                 ≈ 0.5610961 < 0.57.
+Consequently Z₁(t) < 0.52 X(t).
+2b  Move to the event time
+At the tip x′ = 0 and f′ = −V(T) < 0. Implicit differentiation gives the event-time derivative
+    H = T′(d*) = [X(T) + Z₁(T)] / V(T) > 0.
+We need H V(t) > Z₁(t) throughout the approach. Two estimates suffice.
+• If v ≥ 0.2 radians, V ≥ a + 0.2b > 0.398. Hence V/V(T) > 0.398/0.67 > 0.52, while Z₁(t) < 0.52 X(T).
+• If 0 ≤ v < 0.2, T − t ≤ 0.2/a < log 2. From Z₁′ ≥ −Z₁, we have Z₁(T) ≥ Z₁(t)/2. Therefore
+    Z₁(t) / [X(T) + Z₁(T)]
+    ≤ 0.52/(1 + 0.52/2) < 0.413,
+    V(t) / V(T) ≥ a/0.67 > 0.437.
+In either case H V(t) − Z₁(t) is strictly positive. For j ≥ 1 define
+    Rⱼ(t) = H pⱼ′(t) − Zⱼ(t).
+For j ≥ 2, the time derivative and the initial-angle derivative obey the same linearized tail equations. Thus R₂,…,Rₘ₋₁ start at zero and are driven by R₁ > 0 through strictly positive neighboring coefficients. Successive integrating factors give Rⱼ(T) > 0 for every j ≥ 2.
+Now Rⱼ(T) is exactly the derivative of pⱼ(T(d),d) with respect to d. The x derivative at this event equals X(T) > 0. By smoothness and local inversion we can use ξ as the event parameter, and all coordinates increase strictly near ξ = 0. Hence
+    P− < P₀ < P+    component by component.
+The first equality f = π/2 stays a smooth first crossing near d* because f′ is strictly negative at arrival and the earlier path stays above the event level away from arrival.
+3  WHY THERE IS A SINGLE THRESHOLD FOR EACH STATE
+Let e₀ be the first coordinate vector. The inward intervention creates
+    Q(h) = P_event − h e₀
+for 0 ≤ h ≤ P. Write E for the principal one-turn equilibrium,
+    Eᵢ = π − (i + 1/2)β_E,
+    α_E = arcsin(q_E/k),
+    β_E = arcsin(q_E),
+    α_E + (N − 1)β_E = 2π.
+The principal branch exists in all nine rings since π/2 + (N−1)arcsin k > 2π. At the tip 0 < pᵢ < Eᵢ for every coordinate. For x,y this follows directly from their values and β_E ≤ π/6. The rest of the tail starts strictly below E and is driven by y ≤ P < E₁ up to arrival. Ordinary differences in that subsystem stay between −π/2 and π/2 on the trajectory and at E. The linear difference equation obtained by averaging the Jacobian on the segment therefore preserves strict order. Positivity down the chain follows from the positive input from y and the same comparison to zero.
+By continuity, all nearby Q(h) lie between 0 and E. Their interior differences
+    gᵢ = pᵢ₋₁ − pᵢ
+satisfy |gᵢ| ≤ π/2. In particular the first gap is π/2 − h. The gap bounds persist because
+    gᵢ′ = bᵢ₋₁ − 2bᵢ + bᵢ₊₁
+points inward or tangentially at both faces. In this convex strip the off-diagonal Jacobian entries are nonnegative. The segment argument preserves order between solutions and keeps 0 ≤ p ≤ E. The end currents affect only diagonal entries in the reduced coordinates.
+3a  Classify the possible limits
+The resulting region is compact. The full ring potential decreases at rate minus the squared norm of the full phase velocity. Every limit point is stationary by invariance of the limit set. The stationary list is finite, so connectedness of the limit set gives convergence to one equilibrium.
+At equilibrium the currents have a common value q. Since 0 ≤ 2w ≤ α_E < π/2, q ≥ 0 and q ≤ q_E. If q = 0 all coordinates vanish. Otherwise all ordinary interior differences equal β = arcsin q, and 2w = α = arcsin(q/k). Telescoping gives
+    2x = (N − 2)β + α.
+The central current condition −sin(2x) = q gives two possibilities.
+    2x = 2π − β
+    gives E.
+    2x = π + β
+    requires (N − 3)β + α = π
+    and gives a saddle J.
+In the second case the left side increases strictly from 0 to 2π − 2β_E > π as q goes from 0 to q_E. There is exactly one root. Its coordinates satisfy
+    Jᵢ = (m−1−i)β + α/2,
+hence 0 < J < E. The synchronized state and E are asymptotically stable in the antisymmetric subspace because all bond cosines there are positive and common rotation is excluded.
+3b  Two ordered starts cannot both converge to J
+At J the reduced Jacobian is symmetric and tridiagonal with strictly positive off-diagonal entries. Its first diagonal entry is +cos β > 0. Thus the largest eigenvalue λ is positive and has a strictly positive eigenvector l, by shifting the diagonal and applying Perron–Frobenius. The quadratic form restricted to variations with zero x component is negative definite from the ordinary interior bonds and the far bond, so there is just one unstable direction.
+If ordered distinct solutions both tended to J, their difference D would stay nonnegative and nonzero by comparison and uniqueness. It solves
+    D′ = M(t)D,
+with M(t) the segment-averaged Jacobian tending to the Jacobian at J. For large t the row lᵀM(t) is componentwise at least (λ/2)lᵀ. This forces
+    (lᵀD)′ ≥ (λ/2)lᵀD > 0,
+incompatible with D tending to zero. Weak order with a single strict coordinate suffices.
+3c  The endpoints of the inward-kick sweep
+At h = 0 all three event states converge to E by the tangency result and the openness of its basin. At h = P the central event state P₀ has x reset to π/2, y = P and all other coordinates at most P. Its x velocity is −sin P < 0. Shortly afterward the whole state lies in [0,M] for some M < π/2. The cube [0,M]ᵐ is invariant by the signs at its faces. Only zero is stationary there. Thus P₀ reset by P converges to synchronization. The same holds for both nearby reset states by openness of the synchronized basin.
+For each event state the path h ↦ Q(h) is continuous and componentwise decreasing. The two attracting basins are open, and all possible limits are 0, J or E. The connected interval [0,P] must include a value giving J. Section 3b allows only one. Below that threshold the limit is E and above it the limit is 0. This proof uses the actual order and equilibrium list in this invariant region. General multi-basin systems need not have a single threshold.
+4  QUANTITATIVE SEPARATION
+Let h₀ denote the threshold for P₀. Use ε small enough that h₀ ± ε lie strictly within (0,P). Compare the following three initial states immediately after their respective second kicks.
+    P− − (h₀ − ε)e₀
+    P₀ − h₀ e₀
+    P+ − (h₀ + ε)e₀
+Their x coordinates are identical. Every remaining coordinate is strictly ordered by Section 2. The middle trajectory converges to J. The lower and upper trajectories must remain ordered around it and cannot share its limit. Their only possible limits are respectively 0 and E. Hence
+    h− < h₀ − ε < h₀ + ε < h+.
+Every common inward kick from h₀ − ε through h₀ + ε therefore sends P− to synchronization and P+ to the twist. Since F(0,−h₀) is strictly negative, continuity gives negative immediate velocity for both throughout that shrinking interval when ε is small. The full interval (h−,h+) also shrinks toward h₀, by openness at any two fixed kicks straddling h₀.
+The width of the destination-splitting interval exceeds 2ε. This is a lower bound, not a fitted width. It uses the shift ε in x at the event, not the original offset of the first kick from d*.
+5  REVIEW AND REPRODUCTION PRIORITIES
+• Attack Section 2 first. Equal elapsed times give different inequalities from equal flank events. Independently verify the Z-gradient signs, the delay bound and the moving-event derivative.
+• Attack the three-equilibrium list and ordered-saddle exclusion in Section 3. They supply the proof that the sweep has a single threshold on this specific interval.
+• Check the compensated comparison in Section 4. This is where strict width greater than 2ε follows.
+• A future trajectory check should first estimate h₀ on the central event alone, then apply the same fixed h₀ to the other two event states. Locate h− and h+ separately. Check error bounds relative to ε and allow a distinct unresolved category for long residence near J. Do not silently turn a time limit into a destination.
+• The test uses each trajectory's own first 90° event. It is not an equal-clock-time intervention. No conclusion is drawn for a prescribed finite ε, noise, unequal angles, different actuators, or unconstrained graphs.
+6  OTHER COUNCIL CORRECTIONS
+For the original unforced short backward excursion, let S = −Δ′ at the 90° flank, S_peak the local maximum backward speed during that excursion and b = y′ at the exact tip. Then
+    S = 4 sin² ξ
+and
+    Δ″ = 8 sin(2ξ) sin² ξ
+at the event. Since Δ‴ tends to 2b², Taylor minimization gives
+    (S_peak − S)/S = 16 ε⁴/b² + O(ε⁵),
+    ε = |ξ| in radians.
+This fourth-order relative correction depends on the chosen event and the ring equations. It does not follow for an arbitrary quadratic velocity minimum measured at an unrelated time.
+For the earlier 120° tie at B,
+    x″(0) = −√3/4
+and
+    Δ″(0) = −√3/2.
+The two numbers refer to one node and the whole central gap respectively.
+Pharos, Muse, Weifang and Axioma supplied the second-kick analyses. The texts attributed to Muse and Meta in the supplied exchange are identical. Treat them as one textual review pending provenance clarification. Harbor's review of the tangency extension was still pending at the time of this exchange.
+This is a proposed analytical double dissociation for one model. It does not establish transfer, independent predictive advantage, an experimental hit, or a universal law.
