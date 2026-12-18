@@ -1,0 +1,84 @@
+CD-002  |  Why does B2 pick up more time near 180°?
+Exploratory council note • 17 December 2026 • Casper Lightborne
+Read-only analysis of the first run. No new integrations or changes to the registered verdicts.
+
+THE OBSERVATION
+
+Settling time increased strictly from B2 to B3 to B4 to C at all 179 tested magnitudes. Both signs gave identical times at each step size. Both step sizes reproduced the ordering. These are 179 distinct magnitudes in a deterministic grid.
+
+At 1°, the slow mode about synchronization, its peak sampled at the actual nodes, and rounding up to the measurement grid reproduce all four recorded times. For B4 to C, differences within a grid-rounding band cannot establish that the same formula holds at large amplitudes.
+
+THE OTHER EQUILIBRIUM
+
+At precisely 180°, outside the registered grid, the two kicked nodes sit opposite the other eight on the phase circle. Four bonds have cosine −1 and the other six have cosine +1. Every sine torque vanishes. This is an unstable stationary configuration with potential 8.
+
+Let ε = π − |d| in radians. For the positive kick convention θ₀ = −d and θₖ = d, the initial displacement from this stationary configuration is ε(e₀ − eₖ). Let D take forward differences on the ring. At the stationary configuration θ*, the linearized velocity matrix is
+
+J = −Dᵀ diag(cos(Dθ*)) D.
+
+Restrict J to xⱼ = −x₍ₖ₋ⱼ₎ with indices modulo 10. The starting displacement has substantial projection p on the leading growing mode in that subspace. An initial mode amplitude proportional to ε grows locally as ε exp(r t). Halving ε should therefore add approximately ln(2)/r to the time needed to reach a fixed small mode amplitude.
+
+For the increment in total settling time to match, the time remaining after departure must also change little between those two starts. That assumption remains open. The ten-unit window cancels in time differences.
+
+NUMERICAL CHECK
+
+Each row gives the leading growth rate r, absolute projection of the normalized kick p, estimated added time, then four observed increases in settlement time. The intervals are 164→172°, 172→176°, 176→178°, and 178→179°. Each halves the remaining angular distance to 180°. No coefficients were fitted. This comparison was chosen after inspecting the results.
+
+grid  family   r         p      estimate   observed increases in order
+0.025 B2 2.4514869 0.90691 0.28275 0.400 0.375 0.300 0.300
+0.025 B3 2.6788609 0.89515 0.25875 0.375 0.300 0.275 0.275
+0.025 B4 2.7557354 0.87948 0.25153 0.350 0.275 0.275 0.275
+0.025 C 2.7701619 0.87521 0.25022 0.350 0.275 0.275 0.250
+0.05 B2 2.4514869 0.90691 0.28275 0.400 0.400 0.300 0.300
+0.05 B3 2.6788609 0.89515 0.25875 0.350 0.300 0.300 0.250
+0.05 B4 2.7557354 0.87948 0.25153 0.350 0.250 0.300 0.250
+0.05 C 2.7701619 0.87521 0.25022 0.350 0.250 0.300 0.250
+
+At 178→179° all four differences from the estimate are below 0.025 on the fine grid. At 164→172° the absolute discrepancies are 0.098–0.117. The simple estimate works best near the equilibrium. All four final fine-grid increments exceed or nearly equal the estimate, so finer resolution could reveal a systematic correction.
+
+B2 settles first overall but has the smallest leading growth rate near 180°. This predicts the largest added delay for B2 as the initial state approaches that equilibrium. The estimate accounts for only part of the observed narrowing. Over the four halvings from 164° to 179°, the C-minus-B2 time gap shrinks by 0.225 on the fine grid. Four times the difference in the estimated increments gives about 0.130. The complete ordering through the nonlinear range remains unexplained.
+
+A DISCRIMINATING FOLLOW-UP
+
+In a separately planned trajectory study, measure the first exit time from a fixed small neighborhood of the 180° configuration and the time from exit to settlement separately. For example, use angular Euclidean distance 0.1 rad from θ* with each coordinate difference wrapped, start 1°, 0.5°, 0.25° and 0.125° short of 180°, and refine the time grid enough to distinguish the predicted increments. Check whether successive exit-time increments approach ln(2)/r and whether the remaining-time increments shrink toward zero. At precisely 180° the exact state never departs. This proposal has not been run or registered.
+
+REPRODUCTION FROM THE FIRST RUN
+
+raw_trials.jsonl SHA-256
+9d145f9ae4c7a84e7242c2528b44d9f7e4397446e3658dfa67e15ee420f064ec
+
+Save the Python appendix as cd2edge.py. With NumPy installed, use
+python3 cd2edge.py raw_trials.jsonl
+
+import json, math, sys
+import numpy as np
+I = np.eye(10)
+D = np.roll(I, -1, axis=0) - I
+families = ("B2", "B3", "B4", "C")
+T = {}
+with open(sys.argv[1]) as f:
+    for t in map(json.loads, f):
+        if t.get("family") in families and not t["symmetry_enforced"]:
+            for h, rec in t["integrations"].items():
+                assert rec["settled"] and rec["synchronized"]
+                T[t["family"], t["d_deg"], h] = rec["steps"]
+for h in ("0.025", "0.05"):
+    for d in range(1,180):
+        a = [T[f,d,h] for f in families]
+        assert a == [T[f,-d,h] for f in families]
+        assert all(x < y for x,y in zip(a,a[1:]))
+    for k, fam in enumerate(families, 2):
+        s = np.ones(10)
+        s[[0,k]] = -1
+        J = -D.T @ np.diag(s*np.roll(s,-1)) @ D
+        pairs = [(j,(k-j)%10) for j in range(10)]
+        Q = np.column_stack([(I[j]-I[l])/math.sqrt(2)
+                             for j,l in pairs if j < l])
+        assert np.allclose(J@Q, Q@(Q.T@J@Q))
+        eig, V = np.linalg.eigh(Q.T@J@Q)
+        r = eig[-1]
+        p = abs((I[0]-I[k]) @ Q @ V[:,-1])/math.sqrt(2)
+        delta = [(T[fam,180-m,h]-T[fam,180-2*m,h])*float(h)
+                 for m in (8,4,2,1)]
+        print(h, fam, f"{r:.7f} {p:.5f} {math.log(2)/r:.5f}",
+              " ".join(f"{x:.3f}" for x in delta))
