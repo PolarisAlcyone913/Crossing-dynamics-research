@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "bdf2531300a5d0cbb7399c8a75a0d1e13b45d8e323653888688eeda3ff9c42ef",
+  "source_commit_as_declared_in_input": "c27809aa879d5fa77f4b8b92d654d9d2baf5f32a",
+  "source_context": "Export from PI-provided CD-001 review ZIP. No Git checkout. Local filenames mapped to the included input inventory. Source bytes unchanged.",
+  "verified_utc": "2026-12-17T23:32:11.699141+00:00",
+  "sha256": {
+    "registrations/CD-002-Amendment-01-2026-12-17.md": "71b45be1585df4dca9f67a713c14d997ba64c8e4685b69eab8f5041c814e06b1",
+    "registrations/CD-002-Amendment-02-2026-12-17.md": "5ba3957bec2895897e02c56a20cc82471c5823ef83f30f2d2686db32a0a9d218",
+    "registrations/CD-002-Amendment-03-2026-12-17.md": "c2e8e56f663bff8c615812b134339dc48b71d168f53bc12a78df50d6d1f5ae14",
+    "registrations/CD-002-Analytical-Addendum-01-2026-12-17.md": "86273ea86bc6eeb0728509d759f55de77d25d3feecb5692dc558c108fe5fe384",
+    "registrations/CD-002-Intervention-Geometry.md": "32ba66e2f38142a2e7ca4931b76a5891371150438c486c102520b5f19dac8dfc",
+    "source/README.md": "5863595c271bcd97e65a2d684f10fba23b8deabdec60a8ebbcd1c7376d4b3984",
+    "source/cd001.py": "f1107afad95d3c0579001d0753c8635d731b86d12cb56dd6a0efd3b9e7840440",
+    "source/cd002.py": "c3f840b139147e13d9495c998b3c806fe60f03c9a8f1b3f24947bd39bc31bb89",
+    "source/cdsim/__init__.py": "06a6f3c2e6c7f4bd3474993879cfde6457d18554bc3713fb5caaa53c2c91b52c",
+    "source/cdsim/core.py": "cdd15b9a1f0abbac127c62064d9685818e5e2d10a0971c14bb81c2f577fb28a2"
+  },
+  "planned_command": "python3 -B -u source/cd002.py --execute --output run",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "numpy": "2.3.5"
+}

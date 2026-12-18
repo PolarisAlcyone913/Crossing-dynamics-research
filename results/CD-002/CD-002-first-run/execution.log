@@ -1,0 +1,6 @@
+start_utc=2026-12-17T23:32:11Z
+python3 -B -u source/cd002.py --execute --output run
+CD-002 registered plan: 1790 trials (5 families x 358 amplitudes) and one zero-displacement control; each at step sizes (0.05, 0.025). Symmetry-enforced verification runs only for a Family C trial that reaches a nonzero uniform winding.
+Wrote run
+end_utc=2026-12-17T23:38:17Z
+exit_code=0

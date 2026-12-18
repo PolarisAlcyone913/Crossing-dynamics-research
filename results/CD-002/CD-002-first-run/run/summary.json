@@ -1,0 +1,183 @@
+{
+  "failed_implementation_checks": [],
+  "note_on_failed_checks": "Trials listed here are treated as unresolved until each failure is investigated, resolved and documented. Raw results are kept in full.",
+  "protocol": "CD-002 v1 as amended by Amendments 01, 02 and 03, with Analytical Addendum 01 sections 7 and 8",
+  "raw_results": "raw_trials.jsonl",
+  "scoring": {
+    "primary": {
+      "verdict": "unsupported"
+    },
+    "secondary": {
+      "U_target": 6.9098300562505255,
+      "eligible_trials": 258,
+      "verdict": "unsupported"
+    }
+  },
+  "secondary_outcomes": {
+    "A": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 244,
+          "min_abs_d_deg": 1,
+          "min_initial_potential": 0.0009137826681216987
+        },
+        "verified_nonzero_uniform_winding:-1": {
+          "count": 57,
+          "min_abs_d_deg": 123,
+          "min_initial_potential": 4.000304563293687
+        },
+        "verified_nonzero_uniform_winding:1": {
+          "count": 57,
+          "min_abs_d_deg": 123,
+          "min_initial_potential": 4.000304563293687
+        }
+      },
+      "distinct_windings": [
+        -1,
+        0,
+        1
+      ],
+      "fraction_changing_winding": "114/358",
+      "max_symmetry_errors": {
+        "addendum_signed_reflection": 0.0
+      },
+      "pending_investigation": [],
+      "resolved": 358,
+      "step_size_disagreements": 0,
+      "unresolved_without_failed_check": 0
+    },
+    "B2": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 358,
+          "min_abs_d_deg": 1,
+          "min_initial_potential": 0.0006092193744349217
+        }
+      },
+      "distinct_windings": [
+        0
+      ],
+      "fraction_changing_winding": "0/358",
+      "max_symmetry_errors": {
+        "addendum_signed_reflection": 0.0
+      },
+      "pending_investigation": [],
+      "resolved": 358,
+      "step_size_disagreements": 0,
+      "unresolved_without_failed_check": 0
+    },
+    "B3": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 358,
+          "min_abs_d_deg": 1,
+          "min_initial_potential": 0.0006092193744349217
+        }
+      },
+      "distinct_windings": [
+        0
+      ],
+      "fraction_changing_winding": "0/358",
+      "max_symmetry_errors": {
+        "addendum_signed_reflection": 0.0
+      },
+      "pending_investigation": [],
+      "resolved": 358,
+      "step_size_disagreements": 0,
+      "unresolved_without_failed_check": 0
+    },
+    "B4": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 358,
+          "min_abs_d_deg": 1,
+          "min_initial_potential": 0.0006092193744349217
+        }
+      },
+      "distinct_windings": [
+        0
+      ],
+      "fraction_changing_winding": "0/358",
+      "max_symmetry_errors": {
+        "addendum_signed_reflection": 0.0
+      },
+      "pending_investigation": [],
+      "resolved": 358,
+      "step_size_disagreements": 0,
+      "unresolved_without_failed_check": 0
+    },
+    "C": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 358,
+          "min_abs_d_deg": 1,
+          "min_initial_potential": 0.0006092193744349217
+        }
+      },
+      "distinct_windings": [
+        0
+      ],
+      "fraction_changing_winding": "0/358",
+      "max_symmetry_errors": {
+        "addendum_signed_reflection": 0.0,
+        "restriction_B_reflection_through_0_and_5": 0.0
+      },
+      "pending_investigation": [],
+      "resolved": 358,
+      "step_size_disagreements": 0,
+      "unresolved_without_failed_check": 0
+    }
+  },
+  "zero_control": {
+    "integrations": {
+      "0.025": {
+        "completed_full_interval": true,
+        "final_phases": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_nonfinite_t": null,
+        "first_settlement_t_end": 10.0,
+        "first_settlement_t_window_start": 0.0,
+        "first_violation_t": null,
+        "h": 0.025,
+        "max_abs_wrapped_difference": 0.0,
+        "monitored_through_t": 500.0,
+        "passed": true
+      },
+      "0.05": {
+        "completed_full_interval": true,
+        "final_phases": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_nonfinite_t": null,
+        "first_settlement_t_end": 10.0,
+        "first_settlement_t_window_start": 0.0,
+        "first_violation_t": null,
+        "h": 0.05,
+        "max_abs_wrapped_difference": 0.0,
+        "monitored_through_t": 500.0,
+        "passed": true
+      }
+    },
+    "note": "Under CD-002 Amendment 03 the zero-displacement control must pass at both step sizes: every wrapped neighboring phase difference within 1e-6 radians of zero at every computed time point from t = 0 through t = 500, and the v1 section 9 settling criterion met. A missing integration or a nonfinite value is a failure. A failure at either step size withholds both prediction verdicts until it is investigated, resolved and documented. Raw results are kept in full.",
+    "passed": true
+  }
+}

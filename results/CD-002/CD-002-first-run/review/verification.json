@@ -1,0 +1,270 @@
+{
+  "raw_sha256": "9d145f9ae4c7a84e7242c2528b44d9f7e4397446e3658dfa67e15ee420f064ec",
+  "records": 1791,
+  "trials": 1790,
+  "trial_endpoints": 3580,
+  "zero_control": {
+    "kind": "zero_control",
+    "integrations": {
+      "0.05": {
+        "h": 0.05,
+        "monitored_through_t": 500.0,
+        "completed_full_interval": true,
+        "first_settlement_t_end": 10.0,
+        "first_settlement_t_window_start": 0.0,
+        "max_abs_wrapped_difference": 0.0,
+        "first_violation_t": null,
+        "first_nonfinite_t": null,
+        "final_phases": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "passed": true
+      },
+      "0.025": {
+        "h": 0.025,
+        "monitored_through_t": 500.0,
+        "completed_full_interval": true,
+        "first_settlement_t_end": 10.0,
+        "first_settlement_t_window_start": 0.0,
+        "max_abs_wrapped_difference": 0.0,
+        "first_violation_t": null,
+        "first_nonfinite_t": null,
+        "final_phases": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "endpoint_checks": {
+    "largest_settled_speed": 4.5487968947099944e-10,
+    "largest_uniform_bond_error_rad": 9.097604891650235e-10,
+    "largest_paired_grid_bond_difference_rad": 7.001288437891162e-12
+  },
+  "grid_end_time_difference_fine_minus_coarse": {
+    "-0.025": 918,
+    "0.0": 872
+  },
+  "primary": {
+    "verdict": "unsupported",
+    "matched_pairs": 1074,
+    "qualifying": 0,
+    "open": 0
+  },
+  "secondary": {
+    "verdict": "unsupported",
+    "eligible": 258,
+    "qualifying": 0,
+    "open": 0,
+    "target": 6.9098300562505255,
+    "eligible_abs_displacement_deg": [
+      137,
+      179
+    ]
+  },
+  "families": {
+    "A": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 244,
+          "signed_ranges_deg": [
+            [
+              -122,
+              -1
+            ],
+            [
+              1,
+              122
+            ]
+          ]
+        },
+        "verified_nonzero_uniform_winding:1": {
+          "count": 57,
+          "signed_ranges_deg": [
+            [
+              -179,
+              -123
+            ]
+          ]
+        },
+        "verified_nonzero_uniform_winding:-1": {
+          "count": 57,
+          "signed_ranges_deg": [
+            [
+              123,
+              179
+            ]
+          ]
+        }
+      },
+      "reported_symmetry_max": {
+        "addendum_signed_reflection": 0.0
+      },
+      "step_disagreements": 0,
+      "t_end_by_grid": {
+        "0.05": [
+          39.650000000000006,
+          52.800000000000004,
+          72.45
+        ],
+        "0.025": [
+          39.650000000000006,
+          52.775000000000006,
+          72.425
+        ]
+      }
+    },
+    "B2": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 358,
+          "signed_ranges_deg": [
+            [
+              -179,
+              -1
+            ],
+            [
+              1,
+              179
+            ]
+          ]
+        }
+      },
+      "reported_symmetry_max": {
+        "addendum_signed_reflection": 0.0
+      },
+      "step_disagreements": 0,
+      "t_end_by_grid": {
+        "0.05": [
+          41.2,
+          53.150000000000006,
+          56.85
+        ],
+        "0.025": [
+          41.2,
+          53.150000000000006,
+          56.825
+        ]
+      }
+    },
+    "B3": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 358,
+          "signed_ranges_deg": [
+            [
+              -179,
+              -1
+            ],
+            [
+              1,
+              179
+            ]
+          ]
+        }
+      },
+      "reported_symmetry_max": {
+        "addendum_signed_reflection": 0.0
+      },
+      "step_disagreements": 0,
+      "t_end_by_grid": {
+        "0.05": [
+          42.2,
+          54.050000000000004,
+          57.300000000000004
+        ],
+        "0.025": [
+          42.175000000000004,
+          54.025000000000006,
+          57.300000000000004
+        ]
+      }
+    },
+    "B4": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 358,
+          "signed_ranges_deg": [
+            [
+              -179,
+              -1
+            ],
+            [
+              1,
+              179
+            ]
+          ]
+        }
+      },
+      "reported_symmetry_max": {
+        "addendum_signed_reflection": 0.0
+      },
+      "step_disagreements": 0,
+      "t_end_by_grid": {
+        "0.05": [
+          42.45,
+          54.35,
+          57.5
+        ],
+        "0.025": [
+          42.45,
+          54.325,
+          57.5
+        ]
+      }
+    },
+    "C": {
+      "destinations": {
+        "synchronization:0": {
+          "count": 358,
+          "signed_ranges_deg": [
+            [
+              -179,
+              -1
+            ],
+            [
+              1,
+              179
+            ]
+          ]
+        }
+      },
+      "reported_symmetry_max": {
+        "addendum_signed_reflection": 0.0,
+        "restriction_B_reflection_through_0_and_5": 0.0
+      },
+      "step_disagreements": 0,
+      "t_end_by_grid": {
+        "0.05": [
+          42.75,
+          54.6,
+          57.75
+        ],
+        "0.025": [
+          42.725,
+          54.575,
+          57.725
+        ]
+      }
+    }
+  }
+}
