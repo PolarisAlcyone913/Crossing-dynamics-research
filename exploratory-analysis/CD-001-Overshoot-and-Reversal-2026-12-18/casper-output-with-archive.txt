@@ -1,0 +1,18 @@
+Barrier L minimum certified margin 0.006939292107883328 over 256 intervals
+Endpoint in radians 0.08781832298988809 0.08781901615973318
+Barrier H minimum certified margin 0.08271820414049583 over 256 intervals
+Endpoint in radians 0.1629780444689827 0.16297934380017662
+Original raw SHA-256 verified 66626956293ccfe651584abbffecea6c5165991967e92d2b0ad2f76135cca4ee
+Raw records 1692 primary trials 1260 successful endpoints 588
+Overshoot vs smaller saved gap {(True, True): 60, (False, False): 234}
+Location  Kweak  Overshoot  Other successes
+A 0.5 0 0
+A 0.7 18 18
+A 0.9 12 48
+B 0.5 10 56
+B 0.7 10 56
+B 0.9 10 56
+Central and all-edge max errors in radians 2.1442196462828633e-08 3.6337677200570795e-08
+Closest gap comparison in degrees 0.03510549503283383 [20, 0.9, 'A', 170]
+Flank range in degrees 17.056890962241706 29.69161067023021
+Initially outward {'B': 198, 'A': 114} of which unsuccessful {('A', 0.7, 145): 6, ('A', 0.7, 140): 6, ('A', 0.9, 125): 6}

@@ -1,0 +1,4 @@
+Barrier L minimum certified margin 0.006939292107883328 over 256 intervals
+Endpoint in radians 0.08781832298988809 0.08781901615973318
+Barrier H minimum certified margin 0.08271820414049583 over 256 intervals
+Endpoint in radians 0.1629780444689827 0.16297934380017662

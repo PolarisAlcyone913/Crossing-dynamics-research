@@ -1,0 +1,31 @@
+{
+ "subintervals_512": {
+  "L": {
+   "min_margin_lower_bound": 0.010113639530256941,
+   "at_subinterval": 511
+  },
+  "H": {
+   "min_margin_lower_bound": 0.28523578343744194,
+   "at_subinterval": 0
+  }
+ },
+ "subintervals_2048": {
+  "L": {
+   "min_margin_lower_bound": 0.01160040816106762,
+   "at_subinterval": 2047
+  },
+  "H": {
+   "min_margin_lower_bound": 0.290976524751827,
+   "at_subinterval": 0
+  }
+ },
+ "L(P)_deg": 5.031629810142237,
+ "H(P)_deg": 9.337973856301659,
+ "ceiling_quadratic_discriminant": -0.0410075136,
+ "chord_intercept_cosP": 0.7071067811865476,
+ "chord_slope": 0.3729232285780566,
+ "start_condition_needs_sin_d_gt": 0.6944444444444444,
+ "sin_125": 0.8191520442889918,
+ "sin_130": 0.766044443118978,
+ "start_condition_holds_up_to_deg": 136.01703686964132
+}

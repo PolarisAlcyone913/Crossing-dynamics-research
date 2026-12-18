@@ -1,0 +1,71 @@
+{
+ "sha256_matches_expected": true,
+ "by_condition": {
+  "A k=0.5": {
+   "imposed": 102,
+   "above_branch_target": 26,
+   "failure": 102,
+   "failure_above_branch_target": 26
+  },
+  "A k=0.7": {
+   "imposed": 102,
+   "above_branch_target": 18,
+   "success": 36,
+   "success_above_branch_target": 18,
+   "failure": 66,
+   "failure_above_branch_target": 0
+  },
+  "A k=0.9": {
+   "imposed": 102,
+   "above_branch_target": 12,
+   "success": 60,
+   "success_above_branch_target": 12,
+   "failure": 42,
+   "failure_above_branch_target": 0
+  },
+  "B k=0.5": {
+   "imposed": 102,
+   "above_branch_target": 10,
+   "success": 66,
+   "success_above_branch_target": 10,
+   "failure": 36,
+   "failure_above_branch_target": 0
+  },
+  "B k=0.7": {
+   "imposed": 102,
+   "above_branch_target": 10,
+   "success": 66,
+   "success_above_branch_target": 10,
+   "failure": 36,
+   "failure_above_branch_target": 0
+  },
+  "B k=0.9": {
+   "imposed": 102,
+   "above_branch_target": 10,
+   "success": 66,
+   "success_above_branch_target": 10,
+   "failure": 36,
+   "failure_above_branch_target": 0
+  }
+ },
+ "total": {
+  "imposed": 612,
+  "above_branch_target": 86,
+  "failure": 318,
+  "failure_above_branch_target": 26,
+  "success": 294,
+  "success_above_branch_target": 60
+ },
+ "position_direction_outcome": {
+  "above branch target, inward, lost": 26,
+  "above branch target, outward, retained": 60,
+  "below branch target, inward, lost": 256,
+  "below branch target, outward, lost": 18,
+  "below branch target, outward, retained": 234,
+  "below branch target, stationary, lost": 18
+ },
+ "closest_initial_gap_to_target_deg": {
+  "deg": 0.03510549503283755,
+  "case": "A, N=20, k=0.9, |d|=170"
+ }
+}
