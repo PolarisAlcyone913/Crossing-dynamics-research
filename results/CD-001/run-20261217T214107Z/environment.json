@@ -1,0 +1,10 @@
+{
+  "float_info_epsilon": 2.220446049250313e-16,
+  "git_commit": "c27809aa879d5fa77f4b8b92d654d9d2baf5f32a",
+  "git_worktree_dirty": true,
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "utc_start": "2026-12-17T21:41:07.880654+00:00"
+}

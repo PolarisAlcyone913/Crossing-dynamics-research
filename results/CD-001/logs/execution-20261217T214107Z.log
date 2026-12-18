@@ -1,0 +1,4 @@
+start_utc=2026-12-17T21:41:07Z commit=c27809aa879d5fa77f4b8b92d654d9d2baf5f32a dirty=0 note=first launch at 21:40:41Z failed before python started (/usr/bin/time missing, exit 127), no integration ran cmd=python3 -u experiments/cd_simulation/cd001.py --execute --output /mnt/project-files/crossing-dynamics-research-staging/results/CD-001/run-20261217T214107Z
+CD-001 registered plan: 1260 primary trials, 420 homogeneous-control trials, 12 zero-displacement controls; each at step sizes (0.05, 0.025).
+Wrote /mnt/project-files/crossing-dynamics-research-staging/results/CD-001/run-20261217T214107Z
+exit_code=0 end_utc=2026-12-17T22:01:06Z
