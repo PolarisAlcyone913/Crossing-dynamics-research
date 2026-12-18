@@ -1,0 +1,9 @@
+ec2e403e9678b0684b846ddd4d4d8adadba907b4ea4c55cc06ca812937ee83e1  ./CD-001-audit-kit-contents/audit-results.json
+35c20c5e3ad4d4d209a8ab245959cbfd51265977a029643798f357c73b929b7c  ./CD-001-audit-kit-contents/audit.py
+4fe6513051113dc27a75059d8825ab8d731f53330409639d968a977e75b76928  ./CD-001-audit-kit.zip
+86553b291c3f1d4356902955ef295c65395397d054c18f082e6035eb00058fec  ./CD-001-audit.md
+7dbea4c6cca8731c570161fef6782d020b42b2d9a2dea1c8adc87e232084520b  ./README.md
+bdf2531300a5d0cbb7399c8a75a0d1e13b45d8e323653888688eeda3ff9c42ef  ./audited-archive/CD-001-independent-review-package.zip
+ec2e403e9678b0684b846ddd4d4d8adadba907b4ea4c55cc06ca812937ee83e1  ./harbor-recheck-2026-12-18/audit-results-as-written.json
+58a0b170ce2b5f073afbf36c2e3e0b100984f470d10fa800399e31ec1ee91120  ./harbor-recheck-2026-12-18/audit-results-from-repo-files.json
+851a4ff8bf9516f4498f9efb3c986308254bec62689356d253dcb00a197f7e5e  ./harbor-recheck-2026-12-18/audit_repo_adapted.py

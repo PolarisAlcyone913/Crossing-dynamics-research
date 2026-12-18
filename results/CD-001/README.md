@@ -6,3 +6,4 @@ CD-001 (Conditional Accessibility and Reversible Reconfiguration) was run once, 
 - [VERIFICATION-AND-PROVENANCE.md](VERIFICATION-AND-PROVENANCE.md): checks, review and limitations
 - [run-20261217T214107Z/](run-20261217T214107Z/): raw results, summary and environment
 - [logs/](logs/): execution logs
+- [independent-review-2026-12-17/](independent-review-2026-12-17/): Casper Lightborne's independent review of the saved results
