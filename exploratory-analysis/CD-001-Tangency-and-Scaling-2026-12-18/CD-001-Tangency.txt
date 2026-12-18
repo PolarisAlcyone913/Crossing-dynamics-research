@@ -1,0 +1,203 @@
+# CD-001 | A pause inside the same winding basin
+
+**Crossing Dynamics · 18 December 2026 · Exploratory derivation for independent council review**
+
+Prepared for Angela South (Polaris Alcyone) by Casper Lightborne. This note supplements *Starting past equilibrium and reversing direction*. The registered results stand. All continuous-angle statements below concern the exact differential equations. The original archive contains endpoint records.
+
+## What to take to the council
+
+For each of the nine CD-001 rings, I obtain exactly one positive kick magnitude $d_*$ at B, between $127.17^\circ$ and $129.97^\circ$, at which the central gap pauses as its flank passes $90^\circ$. The gap then keeps increasing. For sufficiently close kicks on either side the gap reverses briefly. All of those kicks converge to the same one-turn equilibrium on the same lift.
+
+The proposed distinction is quite specific. **A change in the sign history of a local velocity can occur inside a single basin of attraction.** Nothing in this derivation says that the basin boundary is nearby.
+
+| Question | Proposed answer | Evidence |
+|---|---|---|
+| How many successful starts were above their final lifted equilibrium? | 60 of 294 | Static balance and saved endpoints |
+| How many initially outward primary starts on the registered grid must turn? | 312 of 312, comprising 294 successes and 18 failures | Earlier exact-flow argument and rational comparison bound |
+| Can a continuous B kick avoid turning? | Exactly one magnitude per ring among outward kicks strictly below 180° | Sections 1–4 below |
+| Does the far bond affect this local event? | Yes. At fixed size a stronger far bond lowers the exceptional angle. | Section 5 |
+| What could later trajectories test? | The short backward excursion shrinks cubically in angular distance from tangency. | Section 6 |
+
+**Attribution and status.** Pharos proposed the equilibrium audit. Axioma supplied the cone geometry, the closed-form upper bound and the connectedness argument. Axioma and Pharos requested the time-zero expansion. Pharos also requested an explicit comparison condition. Muse and Weifang emphasized the separate observables. My additions include the exit-side justification, uniqueness, continued forward motion, same-basin argument, dependence on the far coupling and the local scaling calculation. These additions await independent review. Priority in the wider literature has not been investigated.
+
+Pharos separately reports exploratory RK4 checks of borderline starts. I have not inspected those trajectories or used them in the derivation. Harbor reported that independent checking was in progress. I rechecked the archived counts and the existing rational certificate and did no trajectory integration.
+
+## 1. Reduce the B ring and identify the first event
+
+Work in radians and let $P=\pi/4$. At B the two kicked nodes have phases $-x,x$ after sign normalization. Write $p=(x,y,z,\ldots,w)$ for the half-ring from the positive kicked node to the opposite weak edge. Antisymmetry across both edges is preserved. Let $m=N/2$ be the number of coordinates, indexed from zero. Initially $p=(d,0,\ldots,0)$ with $d$ the positive magnitude. For the registered rings $N=12,16,20$ and $k=0.5,0.7,0.9$. The argument also allows intermediate $k$ in this range.
+
+$$
+b_0=-\sin(2x),\qquad b_i=\sin(p_{i-1}-p_i)\quad(1\le i<m),\qquad b_m=k\sin(2w),
+\qquad \dot p_i=b_i-b_{i+1}.
+$$
+
+The observable is the sign-oriented, unwrapped gap $\Delta=2x$. Its flank is $f=x-y$. At B the outward starts satisfy $120^\circ<d<180^\circ$. Write $\xi=x-3P$ and $\eta=f-2P$. Then
+
+$$
+\dot x=\cos(2\xi)-\cos\eta.
+$$
+
+Until the first zero of $\dot x$ or the first $f=2P$, the previous note gives $x<\pi$, $0\le z,\ldots,w\le y<\pi/2$ and $\dot y\ge\sin f-\sin y>0$. In brief, the outer phases point inward at 0 and $y$, and $\pi/2<f<\pi-y$. A first arrival at $x=\pi$ would give $\dot x=-\sin y<0$. If neither event occurred, increasing bounded $x,y$ would approach limits $X,Y$ with $Y>0$. For $X=\pi$ the limiting $\dot x$ is negative. For $X<\pi$ the lower bound on $\dot y$ stays positive. Thus a first event occurs in finite time.
+
+In this region $\dot x\ge0$ exactly when $\eta\ge2|\xi|$. At an ordinary first zero on either wall, $f>\pi/2$ and
+
+$$
+\ddot x=\cos f\,\dot y<0.
+$$
+
+The central velocity crosses zero. The sole alternative is the common tip $x=3P,\ y=P$, where $f=2P$. Direct differentiation gives
+
+$$
+\dot x=\ddot x=0,\qquad x^{(3)}=\dot y^2>0.
+$$
+
+This is a tangency of **velocity** to zero. The phase itself has a stationary inflection. A zero in a velocity trace alone does not establish a reversal.
+
+## 2. The missing exit-side argument
+
+The original certificate excluded two angles from hitting the tip. For existence one must also put those angles on opposite sides. Stop the approach from $125^\circ\le d\le130^\circ$ at the first left-wall contact or the first $x=3P$. These events coincide only at the tip.
+
+Set $u=3P-x$ and $v=P-y$. While approaching from the left, $0\le u\le v/3$. The left wall is $u=v/3$. Reaching $u=0$ with $v>0$ means crossing the center with $\dot x>0$. The starting value is $u(P)=3P-d$, where $v$ decreases in forward time. Along the path,
+
+$$
+\frac{du}{dv}=\frac{\cos(2u)-\cos(v-u)}{\cos(v-u)-\sin(y-z)}.
+$$
+
+The denominator is $\dot y\ge\cos v-\sin(P-v)\ge1-1/\sqrt2>0$. The stopping time is finite. All comparison fields used below are smooth with bounded partial derivative in $u$ on this compact triangle, hence uniformly Lipschitz there.
+
+### 125° reaches the left wall
+
+If the path reached $u=0$ at any $v_e\ge0$, the initial deficit could be no larger than the integral below. The numerator is at most $v^2/2$. The denominator is bounded below by the chord of the concave function $\cos v-\sin(P-v)$, namely $a+bv$ with $a=1-1/\sqrt2$ and $b=(\sqrt2-1)/P$. Axioma's estimate gives
+
+$$
+u(P)\le\int_0^P\frac{v^2}{2(a+bv)}\,dv
+=\frac{P^3[1-\sqrt2+\log(1+\sqrt2)]}{4(\sqrt2-1)}
+\approx7.826609^\circ.
+$$
+
+Here $a/b=P/\sqrt2$. The required $10^\circ$ is too large. Thus the 125° start turns on the left.
+
+### 130° crosses the center
+
+For $C=18/25$ the previous note bounds the phases beyond $y$ by $Cy^2$ up to this stop. Explicitly, set $s=\sin d$. Then $y=st+O(t^2)$, $z=st^2/2+O(t^3)$, with farther nodes $O(t^3)$. The margin $Cy^2-z=s(Cs-1/2)t^2+O(t^3)$ is initially positive because $2Cs>1$. This expansion applies to the relevant left-side starts, not the entire grid up to 175°. At subsequent contacts the inward ceiling inequality follows from the strictly positive quadratic $0.01808-0.18432y+1.0368y^2$ given in the original note.
+
+Replace $z$ by $Cy^2$ in the expression for $du/dv$ to obtain a lower bound $F_-(u,v)$. The companion certificate `cd001_overshoot_check.py` verifies on the entire triangle's comparison curve that
+
+$$
+L(v)=\frac{0.245v^3}{1+0.57v^2},\qquad
+L'(v)\le F_-(L(v),v),\qquad L(v)<v/3\quad(v>0).
+$$
+
+If the path reached the left wall or tip at $v_e\ge0$, it would satisfy $u(v_e)=v_e/3\ge L(v_e)$. **Compare in increasing $v$, from the event back to the kick.** The scalar comparison gives $u(P)\ge L(P)\approx5.031630^\circ$, impossible for the $5^\circ$ deficit. Thus 130° crosses $x=3P$ with positive speed and must subsequently turn on the right by Section 1.
+
+### Existence
+
+An ordinary left-wall crossing has $\ddot x<0$. A crossing of $x=3P$ away from the tip has $\dot x>0$. These strict crossings persist for nearby starting angles by continuous dependence. Their two disjoint, nonempty, relatively open sets cannot cover $[125^\circ,130^\circ]$. At least one start reaches the tip. For every such start the two bounds imply
+
+$$
+127.17^\circ<d_*<129.97^\circ.
+$$
+
+The displayed endpoints are rounded outward. They bracket the special angle for each ring. They do not imply that all rings share the same exact angle.
+
+## 3. Why the exceptional angle is unique
+
+Before the first event, change coordinates to $(x,-y,-z,\ldots,-w)$. The two off-diagonal Jacobian entries linking the first pair are $-\cos f>0$. All other neighboring off-diagonal entries are positive cosines because their gaps have magnitude below $\pi/2$. The two reflected edges contribute only diagonal terms.
+
+For two trajectories up to the earlier of their first events, the straight segment between their states has the same gap bounds. The difference of the transformed states solves a linear equation with the Jacobian averaged along that segment. Its off-diagonal entries are nonnegative, so a component that is zero when all others are nonnegative cannot move below zero. The initially positive difference in the first component stays strictly positive by the scalar integrating factor. Thus at fixed $k$, for $d_2>d_1$,
+
+$$
+x_2(t)>x_1(t),\qquad y_2(t)\le y_1(t)
+$$
+
+through the earlier event. Suppose both had tip arrivals at times $T_2,T_1$.
+
+- If $T_1\le T_2$, then $x_2(T_1)>3P$, impossible for an increasing approach to $3P$.
+- If $T_2<T_1$, then $P=y_2(T_2)\le y_1(T_2)<P$, also impossible.
+
+This gives at most one tip arrival among **all** initially outward B kicks before a local turn. Section 2 supplies existence. Sign reversal supplies the mirror kick. Starting at 120° or 180° does not give a strictly outward initial velocity.
+
+## 4. Why the tangency stays inside one winding basin
+
+Two further checks are needed. A velocity touching zero locally could reverse later, and local behavior alone cannot establish the final winding.
+
+**After the tip every interior gap stays in $[-\pi/2,\pi/2]$.** At the tip all interior gaps $g_i=p_{i-1}-p_i$, $1\le i<m$, satisfy this bound. Since $\dot g_i=b_{i-1}-2b_i+b_{i+1}$ and $|b_j|\le1$, the vector field points inward or tangentially on both faces. This uses unit interior couplings and $k\le1$.
+
+**After the tip all half-ring phases move forward.** Before arrival $\dot y>0$. The vector of velocities from $\dot z$ through $\dot w$ starts at zero and obeys the differentiated equations with nonnegative neighboring coefficients and positive input $\cos(y-z)\dot y$ at the first of these nodes. Those velocities are nonnegative at arrival. At the tip $\dot x=0$. From then on, the whole velocity vector satisfies $\dot V=J(p)V$ with nonnegative off-diagonal entries by the interior-gap bound. It remains componentwise nonnegative. Section 1 gives $\dot x>0$ immediately after arrival. An integrating factor keeps it strictly positive at every later finite time.
+
+**The principal twisted state bounds the motion.** Let $\alpha=\arcsin(q/k)$ and $\beta=\arcsin q$ be the principal weak and ordinary equilibrium angle magnitudes solving $\alpha+(N-1)\beta=2\pi$. This branch exists because the sum increases from zero to more than $2\pi$ at $q=k$ for all the rings here. Write its lifted half-ring equilibrium as
+
+$$
+E_i=\pi-(i+1/2)\beta,\quad 0\le i<m,\qquad E_{m-1}=\alpha/2.
+$$
+
+Before the tip, $y\le P<E_1$. The subsystem from $z$ through $w$ starts below the corresponding part of $E$. It stays below by comparison, with $y(t)$ bounded by the constant input $E_1$. In that subsystem the neighbor gaps for both states and the segments between them lie in $[-\pi/2,\pi/2]$. At arrival also $x=3P<E_0$, so the **whole** half-ring is below $E$. From then on the same segment comparison applies to the entire system, using the interior-gap bound just proved.
+
+The phases therefore increase to a bounded limit, necessarily an equilibrium by continuity of the vector field. At the limit all currents are equal. We have $0<2w\le\alpha<\pi/2$, $0<2\pi-2x\le\pi/2$ and all interior gaps in the principal interval. Every ordinary angle magnitude equals the principal inverse sine of that common current. Their sum with the weak angle is $2\pi$ by telescoping. Uniqueness of the principal balance gives exactly $E$.
+
+**Neighboring kicks settle there too.** The equilibrium has all bond cosines positive. The potential's second variation is a sum of positive multiples of squared adjacent differences. Only the common rotation is neutral. On the fixed-mean subspace the equilibrium is asymptotically stable and has an open basin. Thus a full interval of kicks on both sides of $d_*$ settles into the same twist. The exceptional trajectory also avoids every wrapping cut throughout, by the pre-tip bounds and the post-tip bound by $E$. Nearby trajectories share this property by continuous dependence on a finite initial segment followed by trapping near the stable equilibrium.
+
+## 5. Why the remote weak edge still matters
+
+Pharos reports first-turn measurements agreeing to three decimal places over the settings he compared. The equations permit high numerical agreement even when the dependence is strictly nonzero.
+
+At fixed size and kick, differentiate the pre-event transformed equations of Section 3 with respect to $k$. The initial sensitivity is zero. The only direct forcing is $+\sin(2w)$ in the last transformed coordinate. It is positive before the event for $t>0$ because the outer phases become positive successively and remain below $\pi/2$. Every neighboring off-diagonal entry is positive before the event. Successive integrating factors therefore give $\partial_k x>0$ at any positive time up to and including the first event. The initial-angle sensitivity satisfies $\partial_d x>0$ by the same reasoning starting from a unit first component.
+
+At an ordinary first maximum, the derivative of its height with respect to $k$ is exactly $\partial_k x$ there, since $\dot x=0$ cancels the motion of the event time. In particular, the first peak height at B on the tested grid strictly increases with the remote coupling at fixed size and kick. This conclusion concerns the height. It does not assign the same sign to the change in peak time.
+
+At the tip $f$ crosses $\pi/2$ with $\dot f=-\dot y<0$. Its crossing time $T(d,k)$ is locally smooth. Set $X(d,k)=x(T(d,k),d,k)$. At the tip $X_d=\partial_d x>0$ and $X_k=\partial_k x>0$. The equation $X=3P$ gives
+
+$$
+\frac{d d_*}{dk}=-\frac{\partial_k x}{\partial_d x}<0.
+$$
+
+This local branch remains a first-event tangency. Earlier positive speed persists away from the tip by compactness, and in a small neighborhood the velocity has a strict quadratic minimum at the tip. Uniqueness connects the local branches over $0.5\le k\le0.9$ at fixed $N$.
+
+One explanation for the small effect is its **order at the start**. For $j\ge1$, $p_j(t)=\sin(d)t^j/j!+O(t^{j+1})$, by successive differentiation from the first neighbor. The far-edge forcing in the original last coordinate is $-2\sin(d)t^{m-1}/(m-1)!$ to leading order. Integrating it once and transmitting it back over $m-1$ bonds contributes a factor $\cos d$ on the last step into $x$ and unit factors elsewhere. Hence
+
+$$
+\partial_k x(t)=-\sin(2d)\frac{t^{N-1}}{(N-1)!}+O(t^N).
+$$
+
+The first dependence on the remote strength enters at orders 11, 15 and 19 for the three sizes. This short-time expansion supplies no quantitative error bound at the actual turn time.
+
+## 6. A trajectory prediction to challenge
+
+At fixed $N,k$, set $A=\partial_d x|_*>0$, $B=\dot y|_*>0$, $\delta=d-d_*$ in radians and $\tau=t-T(d,k)$, measuring time from the nearby first $90^\circ$ flank crossing. From $\dot x=0$ at the tip and the definition of $T$,
+
+$$
+\xi=A\delta+O((|\delta|+|\tau|)^2),\qquad
+\eta=-B\tau+O((|\delta|+|\tau|)^2).
+$$
+
+The exact cone formula yields
+
+$$
+\dot\Delta=B^2\tau^2-4A^2\delta^2+O((|\delta|+|\tau|)^3).
+$$
+
+The two nearby roots come from $\eta=\pm2\xi$. Each equation has a nonzero time derivative at the tip. For small nonzero $\delta$ they enclose a short interval of strictly negative velocity. Let $W$ be its duration, $S=|\dot\Delta(T)|$ and $D$ the amount the central gap retreats between those two zeros. Integrating the displayed quadratic gives
+
+$$
+W=\frac{4A}{B}|\delta|+O(\delta^2),\qquad
+S=4A^2\delta^2+O(|\delta|^3),\qquad
+D=\frac{32A^3}{3B}|\delta|^3+O(|\delta|^4).
+$$
+
+The coefficients cancel in a directly testable limit,
+
+$$
+\boxed{\displaystyle \lim_{d\to d_*,\,d\ne d_*}\frac{D}{W S}=\frac23.}
+$$
+
+Closer to the special kick, halving angular offset should approximately halve the duration, quarter the backward speed at the 90° flank, and divide the retreat distance by eight. The ratio follows from a smooth quadratic minimum. It does not establish a unique advantage for Crossing Dynamics.
+
+For a future check, locate the tip by the signed value of $x-135^\circ$ at the first $90^\circ$ flank near the bracketed angle. Resolve both velocity zeros on each side, using converged event times and unwrapped phases. A fixed settlement grid can miss a short negative excursion entirely. This proposal is exploratory, unregistered and unrun here.
+
+## Review priorities
+
+1. Check the two different comparison arguments. The signs of the Jacobian entries linking $x$ and $y$ change when the flank passes 90°.
+2. Check the equilibrium bound on the tail before arrival and on the full half-ring afterward. This step upgrades the local contact statement to long-time convergence.
+3. Check the sensitivity to $k$ and the cubic coefficient for the retreat of $\Delta=2x$. A different observable or a different event definition changes the claim.
+4. Keep the CD-001 registered endpoint, the analytic continuous-angle extension and any later trajectory checks in separate ledger entries. A change of kick symmetry or model tests transfer and cannot by itself refute a theorem with these hypotheses.
+
