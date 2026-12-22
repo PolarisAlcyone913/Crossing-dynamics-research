@@ -1,0 +1,116 @@
+"""
+ANGELA’S FIFTH | Crossing Dynamics | 22 December 2026
+Exact replication packet for Weifang Mohong and the council
+Angela South (Polaris Alcyone) • calculations by Casper Lightborne
+Axioma Gemini separately reproduced the left-hand derivation.
+
+BLIND REPLICATION SPECIFICATION
+Use N = 12, 16, 20. Nodes 0 through N−1, indices modulo N.
+Only nearest neighbors interact. Each undirected edge {e,e+1} has
+weight 1 except one edge of weight k (0 < k < 1), identical both ways.
+B uses e=N/2, L uses e=−2, R uses e=2. Run each placement separately.
+
+θ̇ᵢ = Σⱼ Kᵢⱼ f(θⱼ−θᵢ), summed over the two neighbors, with no divisor.
+f(x) = sin x + λ(1−cos x), λ=1/√3. No further time rescaling.
+θ₀(0)=−2π/3, θ₁(0)=+2π/3, all other phases initially zero.
+Δ = θ₁−θ₀ in continuous unwrapped radians, initially 4π/3.
+Compute ordinary derivatives at zero, orders 1 through 5, for each
+placement. Subtract B from L and R separately. Also compute L minus R.
+Then repeat order 3 for arbitrary λ at the same intervention.
+
+Stop here to derive independently before comparing answers.
+
+RESULTS AND SCOPE
+L−B derivatives 1–5 are 0, 0, 0, 0, 8√3(1−k).
+R−B derivatives 1–3 are 0, 0, −√3(1−k).
+L−R thus begins with +√3(1−k)t³/6. L−B begins with 8√3(1−k)t⁵/120.
+On the left, f(−2π/3)=0 suppresses initial drive at node −1 and
+f′(2π/3)=0 suppresses transmission to node 0. Neither zero occurs
+on the mirrored path. At fixed kick, the L−B third derivative is
+−√3(1−k)(√3 λ−1)²/4. Exact fifth-order onset is tuned.
+This compares one observable in three specified networks. No claim
+of minimality, novelty, finite-noise detectability or basin switching.
+
+REPRODUCTION
+Run this whole UTF-8 text file as Python 3 with SymPy installed.
+python3 Angelas-Fifth-Audit.txt
+Method A reconstructs Casper’s edge sine/cosine recurrence. Method B
+uses direct Taylor composition on node phases. Both were written by
+Casper. Seek a separate reviewer implementation. Save stdout and compare
+the printed SHA-256 digests of the source bytes and canonical results.
+"""
+import hashlib, math, pathlib, sys
+import sympy as s
+r = s.sqrt(3)
+k, lam = s.symbols('k lambda')
+F = math.factorial
+E = s.expand
+
+def edge(N, e, lag, order):
+    p = [-1,1]+[0]*(N-2)
+    a = [(p[(i+1)%N]-p[i])*2*s.pi/3 for i in range(N)]
+    S,C = [[s.sin(x)] for x in a], [[s.cos(x)] for x in a]
+    w = [k if i==e%N else 1 for i in range(N)]
+    V, out = [], []
+    for n in range(order):
+        def drive(i, sign):
+            return w[i]*(sign*S[i][n]+lag*(int(n==0)-C[i][n]))
+        v = [E(drive(i,1)+drive(i-1,-1)) for i in range(N)]
+        out.append(E(F(n)*(v[1]-v[0])))
+        V.append([E(v[(i+1)%N]-v[i]) for i in range(N)])
+        for i in range(N):
+            def product(X):
+                return E(sum(X[i][j]*V[n-j][i] for j in range(n+1))/(n+1))
+            S[i].append(product(C))
+            C[i].append(-product(S))
+    return out
+
+def node(N, e, lag, order):
+    # Taylor powers of the change in each directed neighbor gap
+    weak = {e%N,(e+1)%N}
+    h = [[-2*s.pi/3,2*s.pi/3]+[s.S.Zero]*(N-2)]
+    for n in range(order):
+        row = []
+        for i in range(N):
+            total = s.S.Zero
+            for j in ((i-1)%N,(i+1)%N):
+                x = h[0][j]-h[0][i]
+                gap = [E(b[j]-b[i]) for b in h]
+                power = [s.S.One]+[s.S.Zero]*n
+                term = (s.sin(x)+lag*(1-s.cos(x))) if n==0 else s.S.Zero
+                for m in range(1,n+1):
+                    power = [E(sum(power[q-t]*gap[t] for t in range(1,q+1)))
+                             for q in range(n+1)]
+                    y = x+m*s.pi/2
+                    term += (s.sin(y)-lag*s.cos(y))*power[n]/F(m)
+                total += (k if {i,j}==weak else 1)*term
+            row.append(E(total/(n+1)))
+        h.append(row)
+    return [E(F(m)*(h[m][1]-h[m][0])) for m in range(1,order+1)]
+
+def sub(a,b):
+    return [E(x-y) for x,y in zip(a,b)]
+
+def check(a,b):
+    if a!=b:
+        raise ArithmeticError((a,b))
+
+lines = []
+for N in (12,16,20):
+    for lag,order in ((1/r,5),(lam,3)):
+        B,L,R = [edge(N,e,lag,order) for e in (N//2,-2,2)]
+        for e,v in zip((N//2,-2,2),(B,L,R)):
+            check(v,node(N,e,lag,order))
+        left,right = sub(L,B),sub(R,B)
+        check(left[2],E(-r*(1-k)*(r*lag-1)**2/4))
+        check(right[2],E(-r*(1-k)*(r*lag+1)**2/4))
+        if order==5:
+            check(left,[0,0,0,0,E(8*r*(1-k))])
+            check(right[:3],[0,0,E(-r*(1-k))])
+        for label,v in [('B',B),('L-B',left),('R-B',right),('L-R',sub(L,R))]:
+            lines.append(f'{N} lag={lag} {label} {v}')
+data = ('\n'.join(lines)+'\n').encode()
+print(data.decode(),end='')
+print('PASS',sys.version.split()[0],s.__version__)
+print('source SHA-256',hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest())
+print('output SHA-256',hashlib.sha256(data).hexdigest())

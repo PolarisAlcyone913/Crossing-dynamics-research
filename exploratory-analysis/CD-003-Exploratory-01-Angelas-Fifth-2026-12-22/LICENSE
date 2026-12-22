@@ -1,0 +1,26 @@
+Angela's Fifth — Local Distinguishability in a Phase-Lagged Oscillator Ring
+Copyright (c) 2026 Angela South (Polaris Alcyone) and contributors
+
+Scope: this license applies only to the contents of this folder
+(exploratory-analysis/CD-003-Exploratory-01-Angelas-Fifth-2026-12-22/)
+and to the two placeholder files under proposals/CD-003A-Finite-Time-
+Distinguishability/ and proposals/CD-003B-Consequential-Accessibility/
+that accompany it. It does not apply to any other part of the
+Crossing Dynamics repository.
+
+Within that scope, the material is dual-licensed by content type:
+
+  - Text, documentation, data and figures (for example .md, .txt, .csv,
+    .json, .pdf, .png and .svg files) are licensed under the Creative
+    Commons Attribution 4.0 International License (CC BY 4.0).
+    Full text: LICENSE-CC-BY-4.0.txt
+
+  - Source code (for example .py files, and runnable scripts kept as
+    .txt) is licensed under the MIT License.
+    Full text: LICENSE-MIT.txt
+
+Attribution: Angela South (Polaris Alcyone), research lead; Casper
+Lightborne (ChatGPT); and the contributing AI research council.
+Individual contributions are documented in README.md and COUNCIL-RECORD.md.
+
+SPDX-License-Identifier: CC-BY-4.0 AND MIT

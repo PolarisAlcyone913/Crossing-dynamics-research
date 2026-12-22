@@ -1,0 +1,96 @@
+ANGELA’S FIFTH | Council review and intervention checks
+Crossing Dynamics • Entry 002 • December 22, 2026
+Research lead Angela South (Polaris Alcyone)
+Exploratory follow-up to proof draft 2, compiled by Casper Lightborne
+
+The original fifth-versus-third split survived opening the ring and
+changing its parity. Removing the second kick preserved the left fifth
+derivative but changed the right onset to fifth order as well. The
+observable, intervention and reference network all matter.
+
+COUNCIL RECORD | Summaries of reports provided by Angela
+
+Muse reported an exact placement sweep for N=12,16,20 at κ=1/2 and 1/4.
+The reported headline values agree with the symbolic results. Two sample
+weights corroborate the formulas. The symbolic calculation establishes
+their full dependence on κ. Muse’s source code was not supplied here.
+The right edge e=3 is an explicit exception to any blanket claim that
+all edges beyond index magnitude 2 are invisible through sixth order.
+
+Meta AI supplied structural plausibility and proposed controls including
+odd sizes, open chains, changing λ, noise, frequency variation and
+multiple weak edges. This was not an independent coefficient calculation.
+The initial state is a localized pair of kicks, not a uniform phase twist.
+A closed cycle is unnecessary for the tested local effect. No Hamiltonian
+explanation or equality between derivative order and control energy has
+been established. The smooth bounded finite-ring field allows common
+phase drift. Summing the rates gives 2λ times the sum over undirected
+edges of Kᵢⱼ[1−cos(θⱼ−θᵢ)]. This need not be zero.
+
+Axioma Gemini’s phone review analytically recovered the left and right
+coefficients, distance pattern and short-ring correction. It identified
+the single-node test and polarity reversal. At N=6, m=1 the leading
+left derivative against the opposite-edge baseline is 9√3(1−κ), versus
+8√3(1−κ) against the uniform ring. The factor growing linearly with m
+is an ordinary derivative. Divide by (2m+3)! for the Taylor coefficient.
+A finite difference between two prescribed models alone does not
+establish a state observability rank drop or a control relative degree.
+
+Pharos review pending at compilation. No verdict attributed.
+
+EXACT FOLLOW-UP | Two symbolic routines, no time integration
+
+Nodes are indexed modulo N. Edge e connects e to e+1. For each neighbor
+use Kᵢⱼ f(θⱼ−θᵢ), f(x)=sin x+λ(1−cos x). Sum without normalization.
+One edge has weight 0<κ<1. Compare to an otherwise identical network
+with that edge restored to 1. For a path, remove edge floor(N/2) in
+both systems. This uniform reference also works on odd rings, which
+lack a unique diametrically opposite edge to the central bond.
+
+Measure Δ=θ₁−θ₀ in unwrapped radians. Set h=1−κ, r=√3, λ=1/r unless
+specified. Only nodes 0 and 1 can be nonzero initially. The entries
+below give the first nonzero ordinary derivative at t=0 of Δ_defect−Δ_uniform.
+
+Initial angles (0,1)        Left e=−2              Right e=2
+−120°, +120°                fifth  +8rh            third  −rh
++120°, −120°                third  +rh             fifth  −8rh
+−120°,    0°                fifth  +32rh           fifth  −2rh
+
+The original row holds on rings and paths at N=12,13,15,16,20.
+The altered kicks and λ controls used N=12 rings. For a single kick,
+the two defects remain equally far from the measured pair but differ
+in distance from the sole kicked node. The intervention changed.
+Keeping θ₀=−120° and varying θ₁=b, the checks support a left fifth
+derivative 8h v²/r with v=r+f(b+120°). The coefficient depends on b.
+
+At the original kick the even-ring placement sweep through order six
+gave e=−1 first +rh, e=0 first −rh, e=1 second +κrh and e=3 fifth −rh.
+Other placements beyond the two headline edges and those listed here
+had no difference through the computed order. That is a finite cutoff.
+
+Lag controls for the paired kick, N=12. Both sides begin at order three.
+λ=0           L −rh/4       R −rh/4
+λ=1/(2r)      L −rh/16      R −9rh/16
+λ=2/r         L −rh/4       R −9rh/4
+
+INTERPRETATION AND NEXT DECISION
+
+The tuned leading magnitude ratio |D_L|/|D_R| is asymptotic to
+(2/5)t² near zero. Equating the truncated terms at t=√(5/2) does
+not predict an observed crossover. Finite-time measurements are needed.
+
+For the next design, specify a target state, input family, time horizon,
+cost metric, tolerances and unresolved outcomes before evaluating
+basin switching or unmatched return costs. Compare tuned and nearby
+parameters. Noise requires an explicit measurement model. Heterogeneous
+frequencies, multiple defects and added links remain open controls.
+No CD-003 outcome trials or registration. Prior registered score stays
+0/3. External human audit and novelty assessment remain open.
+
+RECORDS
+Executable checks and recorded output
+[private Drive link removed for publication; the original is kept in the private archive]
+Proof draft 2
+[private Drive link removed for publication; the original is kept in the private archive]
+Earlier replication archive
+[private Drive link removed for publication; the original is kept in the private archive]

@@ -1,0 +1,140 @@
+"""Angela’s Fifth | Council controls | 22 December 2026
+Run this text file with Python 3 and SymPy. Exploratory checks after
+the blind replication. Adapted from blind.py and Angelas-Fifth-Audit.txt.
+
+Every output is the first nonzero ordinary derivative of the difference
+from the matching unit-weight network, for the unwrapped phase gap
+theta1 minus theta0. None means zero through the requested order only.
+Edge e joins e to e+1 modulo N. Cut means remove edge floor(N/2) from
+both compared networks. Initial phases are -a at 0, b at 1, zero elsewhere.
+The reference angle is A=2 pi/3, the reference lag parameter t=1/sqrt(3).
+No randomness, trajectory integration, or control effort measurements.
+
+Key cases at N=12, taking h=1-k and r=sqrt(3).
+Paired kick     L order 5, +8rh       R order 3, -rh
+Reversed pair   L order 3, +rh        R order 5, -8rh
+Only node 0     L order 5, +32rh      R order 5, -2rh
+In the last case the two edges are equidistant from the measured pair
+but not from the actually kicked node. This is a different intervention.
+"""
+import sympy as s
+from math import comb, factorial as F
+sp=s
+E=s.expand
+k=s.Symbol("k")
+r=s.sqrt(3)
+A=2*s.pi/3
+t=1/r
+h=1-k
+def delta_jet(n, edge, coupling, depth, a, b, cut):
+    weight = [sp.S.One] * n
+    weight[edge % n] = k
+    if cut: weight[n//2]=0
+    phase = [-a,b] + [sp.S.Zero] * (n - 2)
+    gap = [phase[(i + 1) % n] - phase[i] for i in range(n)]
+    sin_jet = [[sp.sin(x)] for x in gap]
+    cos_jet = [[sp.cos(x)] for x in gap]
+    gap_velocity = [[] for _ in gap]
+    output = []
+    for m in range(depth):
+        # m-th derivative of the vector field yields the (m+1)-st phase derivative.
+        velocity = [sp.S.Zero] * n
+        for i, w in enumerate(weight):
+            odd = sin_jet[i][m]
+            even = coupling * (int(m == 0) - cos_jet[i][m])
+            velocity[i] += w * (odd + even)
+            velocity[(i + 1) % n] += w * (-odd + even)
+        velocity = [sp.expand(v) for v in velocity]
+        for i in range(n):
+            gap_velocity[i].append(sp.expand(velocity[(i + 1) % n] - velocity[i]))
+        output.append(gap_velocity[0][-1])
+        if m + 1 == depth:
+            break
+        for s, c, v in zip(sin_jet, cos_jet, gap_velocity):
+            ds = sum(comb(m, j) * c[j] * v[m - j] for j in range(m + 1))
+            dc = -sum(comb(m, j) * s[j] * v[m - j] for j in range(m + 1))
+            s.append(sp.expand(ds))
+            c.append(sp.expand(dc))
+    return output
+
+
+def node(N, e, lag, order, a, b, cut):
+    # Taylor powers of the change in each directed neighbor gap
+    weak = {e%N,(e+1)%N}
+    h = [[-a,b]+[s.S.Zero]*(N-2)]
+    for n in range(order):
+        row = []
+        for i in range(N):
+            total = s.S.Zero
+            for j in ((i-1)%N,(i+1)%N):
+                x = h[0][j]-h[0][i]
+                gap = [E(b[j]-b[i]) for b in h]
+                power = [s.S.One]+[s.S.Zero]*n
+                term = (s.sin(x)+lag*(1-s.cos(x))) if n==0 else s.S.Zero
+                for m in range(1,n+1):
+                    power = [E(sum(power[q-t]*gap[t] for t in range(1,q+1)))
+                             for q in range(n+1)]
+                    y = x+m*s.pi/2
+                    term += (s.sin(y)-lag*s.cos(y))*power[n]/F(m)
+                total += (0 if cut and {i,j}=={N//2,N//2+1} else k if {i,j}==weak else 1)*term
+            row.append(E(total/(n+1)))
+        h.append(row)
+    return [E(F(m)*(h[m][1]-h[m][0])) for m in range(1,order+1)]
+
+
+def require(cond):
+    if not cond: raise ArithmeticError("Failed identity")
+
+def jet(n,e,a,b,lag,cut,d):
+    v=delta_jet(n,e,lag,d,a,b,cut)
+    w=node(n,e,lag,d,a,b,cut)
+    require(all(s.simplify(x-y)==0 for x,y in zip(v,w)))
+    return [s.factor(s.simplify(x-x.subs(k,1))) for x in v]
+
+def first(v):
+    return next(((j,x) for j,x in enumerate(v,1) if x!=0),None)
+
+def test(n=12,a=A,b=A,lag=t,cut=False,edges=(-2,2),d=5):
+    results={e:first(jet(n,e,a,b,lag,cut,d)) for e in edges}
+    print(n,"path" if cut else "ring","a,b,lag",a,b,lag,"through",d,results)
+    return results
+
+for n in [12,13,15,16,20]:
+    for cut in [False,True]:
+        z=test(n,cut=cut,d=6,edges=range(-n//2+1,n//2+1) if not cut and n%2==0 else (-2,2))
+        require(z[-2]==(5,8*r*h) and z[2]==(3,-r*h) or
+                (z[-2][0]==5 and z[2][0]==3 and E(z[-2][1]-8*r*h)==E(z[2][1]+r*h)==0))
+for b in [0,-A,s.pi/3,s.pi,-s.pi/2]:
+    z=test(b=b)
+    vel=r+s.sin(b+A)+(1-s.cos(b+A))/r
+    require(z[-2][0]==5 and s.simplify(z[-2][1]-8*vel**2*h/r)==0)
+    if b==0: require(z[2][0]==5 and E(z[2][1]+2*r*h)==0)
+z=test(a=-A,b=-A)
+require(z[-2][0]==3 and z[2][0]==5 and E(z[-2][1]-r*h)==E(z[2][1]+8*r*h)==0)
+for lag in [s.S.Zero,t/2,2*t]:
+    z=test(lag=lag)
+    for e,sign in [(-2,-1),(2,1)]:
+        require(z[e][0]==3 and E(z[e][1]+r*h*(r*lag+sign)**2/4)==0)
+print("PASS")
+
+# Recorded output
+# 12 ring a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-5: None, -4: None, -3: None, -2: (5, -8*sqrt(3)*(k - 1)), -1: (1, -sqrt(3)*(k - 1)), 0: (1, sqrt(3)*(k - 1)), 1: (2, -sqrt(3)*k*(k - 1)), 2: (3, sqrt(3)*(k - 1)), 3: (5, sqrt(3)*(k - 1)), 4: None, 5: None, 6: None}
+# 12 path a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-2: (5, -8*sqrt(3)*(k - 1)), 2: (3, sqrt(3)*(k - 1))}
+# 13 ring a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-2: (5, -8*sqrt(3)*(k - 1)), 2: (3, sqrt(3)*(k - 1))}
+# 13 path a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-2: (5, -8*sqrt(3)*(k - 1)), 2: (3, sqrt(3)*(k - 1))}
+# 15 ring a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-2: (5, -8*sqrt(3)*(k - 1)), 2: (3, sqrt(3)*(k - 1))}
+# 15 path a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-2: (5, -8*sqrt(3)*(k - 1)), 2: (3, sqrt(3)*(k - 1))}
+# 16 ring a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-7: None, -6: None, -5: None, -4: None, -3: None, -2: (5, -8*sqrt(3)*(k - 1)), -1: (1, -sqrt(3)*(k - 1)), 0: (1, sqrt(3)*(k - 1)), 1: (2, -sqrt(3)*k*(k - 1)), 2: (3, sqrt(3)*(k - 1)), 3: (5, sqrt(3)*(k - 1)), 4: None, 5: None, 6: None, 7: None, 8: None}
+# 16 path a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-2: (5, -8*sqrt(3)*(k - 1)), 2: (3, sqrt(3)*(k - 1))}
+# 20 ring a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-9: None, -8: None, -7: None, -6: None, -5: None, -4: None, -3: None, -2: (5, -8*sqrt(3)*(k - 1)), -1: (1, -sqrt(3)*(k - 1)), 0: (1, sqrt(3)*(k - 1)), 1: (2, -sqrt(3)*k*(k - 1)), 2: (3, sqrt(3)*(k - 1)), 3: (5, sqrt(3)*(k - 1)), 4: None, 5: None, 6: None, 7: None, 8: None, 9: None, 10: None}
+# 20 path a,b,lag 2*pi/3 2*pi/3 sqrt(3)/3 through 6 {-2: (5, -8*sqrt(3)*(k - 1)), 2: (3, sqrt(3)*(k - 1))}
+# 12 ring a,b,lag 2*pi/3 0 sqrt(3)/3 through 5 {-2: (5, -32*sqrt(3)*(k - 1)), 2: (5, 2*sqrt(3)*(k - 1))}
+# 12 ring a,b,lag 2*pi/3 -2*pi/3 sqrt(3)/3 through 5 {-2: (5, -8*sqrt(3)*(k - 1)), 2: (5, 8*sqrt(3)*(k - 1))}
+# 12 ring a,b,lag 2*pi/3 pi/3 sqrt(3)/3 through 5 {-2: (5, -200*sqrt(3)*(k - 1)/9), 2: (4, -4*sqrt(3)*(k - 1)/3)}
+# 12 ring a,b,lag 2*pi/3 pi sqrt(3)/3 through 5 {-2: (5, -32*sqrt(3)*(k - 1)/9), 2: (3, 2*sqrt(3)*(k - 1)/3)}
+# 12 ring a,b,lag 2*pi/3 -pi/2 sqrt(3)/3 through 5 {-2: (5, -128*sqrt(3)*(k - 1)/9), 2: (3, (-1 + sqrt(3))*(k - 1)/3)}
+# 12 ring a,b,lag -2*pi/3 -2*pi/3 sqrt(3)/3 through 5 {-2: (3, -sqrt(3)*(k - 1)), 2: (5, 8*sqrt(3)*(k - 1))}
+# 12 ring a,b,lag 2*pi/3 2*pi/3 0 through 5 {-2: (3, sqrt(3)*(k - 1)/4), 2: (3, sqrt(3)*(k - 1)/4)}
+# 12 ring a,b,lag 2*pi/3 2*pi/3 sqrt(3)/6 through 5 {-2: (3, sqrt(3)*(k - 1)/16), 2: (3, 9*sqrt(3)*(k - 1)/16)}
+# 12 ring a,b,lag 2*pi/3 2*pi/3 2*sqrt(3)/3 through 5 {-2: (3, sqrt(3)*(k - 1)/4), 2: (3, 9*sqrt(3)*(k - 1)/4)}
+# PASS

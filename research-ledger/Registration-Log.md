@@ -62,3 +62,4 @@ Clarification added 2026-12-17: the statement that the principal investigator is
 | Note | Date | Relation to the registrations |
 |---|---|---|
 | [Unequal kicks on the ten-oscillator ring](../exploratory-analysis/Unequal-Kick-Analytical-Note-2026-12-17.md) | 2026-12-17 | Not part of CD-001 or CD-002 and not a registered prediction; recorded before any CD-001 or CD-002 run. |
+| [Angela's Fifth — Local Distinguishability in a Phase-Lagged Oscillator Ring](../exploratory-analysis/CD-003-Exploratory-01-Angelas-Fifth-2026-12-22/) | 2026-12-22 | Exploratory analytical result toward CD-003. Not a registration and not a registered prediction. No CD-003 protocol, run or result exists. The CD-003A and CD-003B folders under `proposals/` are reserved placeholders, not registrations. |

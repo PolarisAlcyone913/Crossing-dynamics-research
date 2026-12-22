@@ -1,0 +1,46 @@
+Angela’s Fifth | Blind replication record | 22 December 2026
+
+AI-authored blind replication PASS. External human audit outstanding.
+Weifang Mohong reviewed the specification and logic without running code.
+
+The blind agent received a fresh context without the prior conversation,
+results or source. The task specified a fresh work folder, no inspection
+of existing materials, exact arithmetic, a script, and JSON output.
+Mathematical portion of the dispatched task, transcribed verbatim below.
+
+Details: for N=12,16,20 nodes 0,...,N-1 (mod N), undirected nearest neighbor ring edges {e,e+1}. Unit weights except one edge of weight k (symbolic, 0<k<1) placed separately at e=N/2 (B), e=-2 (L), e=2 (R). ODE theta_i' = sum over j=i±1 of K_ij * [sin(theta_j-theta_i)+lambda*(1-cos(theta_j-theta_i))], no normalization. theta_0=-2*pi/3, theta_1=2*pi/3, others zero at t=0. Observable Delta = theta_1 minus theta_0 in unwrapped radians. Compute ordinary derivatives at t=0 for orders 1–5 for lambda=1/sqrt(3), and orders 1–3 for arbitrary symbolic lambda, each configuration. Report B, L−B, R−B, L−R. Use exact arithmetic. Use any method of your own design.
+
+REPRODUCTION
+Run python verify.py and python controls.py from the extracted folder
+with Python 3.12.16 and SymPy 1.14.0. Compare stdout with verified.txt
+and controls.txt respectively. SHA256SUMS.txt covers the payload files.
+
+Angelas-Fifth-Audit.txt is the original Python script. It checks the
+sine/cosine Taylor recurrence against direct node series composition.
+The separate implementation blind.py uses ordinary derivatives with
+binomial multipliers. It shares the sine/cosine identities of one prior
+method and uses the same software environment and AI model family.
+The blind output results.json preceded comparison. The verifier checks
+this file against a fresh run, then compares canonical expressions.
+
+CANONICAL OUTPUT
+Use verify.py as the executable specification. Iterate N in 12,16,20,
+then lag sqrt(3)/3 followed by lambda. For each, print four lines in
+B, L-B, R-B, L-R order. Replace the blind symbols with the original
+k and lambda, expand in SymPy, and use its default Python list rendering
+for increasing orders starting at 1. Each line uses this format
+{N} lag={lag} {label} {list}
+Use UTF-8 with LF after every line including the last. Hash only those
+24 lines, excluding summaries. Matching data are in canonical.txt.
+There are 96 scalar entries including zeros and dependent contrasts.
+The common SHA-256 is
+1355aa64e3104c10a59b8e0efd6931320090a2d33a800882a23d7b85ba009e89
+
+AFTER UNBLINDING
+The distance tests in verify.py use both edge recurrences. They check
+14 (m,N) pairs with symbolic κ at positive tuning through 2m+3 and with
+symbolic λ through 2m+1. The controls.py script varies the kick angle
+in memory in the blind recurrence and the original node composition.
+It checks 24 left contrasts with symbolic κ at N=12, m in 1,2,3 and
+kicks of 60°, 90° and 120°. These extensions were exploratory checks
+conducted after the blind comparison. No simulation outcomes were scored.

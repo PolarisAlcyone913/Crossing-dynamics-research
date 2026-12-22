@@ -1,0 +1,279 @@
+ANGELA’S FIFTH
+A tuned separation in the first distinguishing derivative of a phase gap
+Crossing Dynamics | Council proof draft 2 | 22 December 2026
+Angela South (Polaris Alcyone) • AI-assisted mathematical research
+
+ABSTRACT
+
+Move one weak edge from one side of a kicked oscillator pair to the
+other, keeping its distance from the pair fixed. Measure the same phase
+gap in each run and compare each with a third ring whose weak edge is
+opposite the pair. At a 120° kick and λ = 1/√3, the left contrast first
+appears two derivative orders later than the right. The proposed orders
+are 2m+3 and 2m+1. Two vanishing local factors each account for one order.
+This is a tuned degeneracy. At a fixed 120° kick the exceptional positive
+lag is a double root in λ. With both kick and lag free, two separate
+conditions must hold. Generic lags give equal orders.
+
+The result concerns local distinguishability of prescribed alternatives
+through one scalar output. It gives no estimate of noisy detection time,
+global observability, basin membership, return costs or accessibility.
+
+STATUS
+
+AI-authored blind replication PASS. External human audit outstanding.
+The blind test covered m=1, N=12,16,20. Distance checks, single-cancellation
+controls and the proof below followed unblinding. The general argument is
+provisional and open to independent review. The third-party council memo
+reviewed the structure without rerunning the programs. Original
+preregistration score unchanged at 0/3. No CD-003 registration or run.
+
+1   Model and indexing
+
+Number the vertices modulo even N. Edge e joins e to e+1, with equal
+weights in both directions. Exactly one edge has weight κ in (0,1).
+The others have unit weight. Write h = 1−κ and r = √3. The rates are
+
+  θ̇ᵢ = Σⱼ Kᵢⱼ f(θⱼ−θᵢ),    j = i−1, i+1,
+  f(x) = sin x + λ(1−cos x).
+
+No degree normalization or further time factor is applied. Equivalently,
+f(x) = [sin(x−α)+sin α]/cos α for λ=tan α, |α|<π/2.
+Set θ₀(0)=−a, θ₁(0)=a and every other phase to zero. Unless we explicitly
+vary a, use a=2π/3. Measure unwrapped Δ = θ₁−θ₀, initially 4π/3.
+
+For m ≥ 1 and N ≥ 2m+4, place the weakened edge separately at
+  L     e = −(m+1), endpoints −m−1, −m
+  R     e = m+1,    endpoints m+1, m+2
+  B     e = N/2,    opposite the kicked pair.
+Thus m counts the intervening strong edges between the kicked edge and
+the nearer endpoint of the weakened edge. Define D_L = Δ_L−Δ_B and
+D_R = Δ_R−Δ_B. The direct comparison is Δ_L−Δ_R = D_L−D_R.
+
+In what follows J_j(y) means the jth ordinary time derivative of y at
+zero. A first nonzero J_j(y)=c gives y(t)=c t^j/j! + O(t^(j+1)).
+All systems are analytic locally. The order here is a Taylor order.
+
+2   Proposed statement
+
+At a=2π/3, put d=2m+1. All contrast derivatives of order <d vanish.
+For even N≥2m+4,
+
+  J_d(D_L) = −r h (rλ−1)²/4
+  J_d(D_R) = −r h (rλ+1)²/4
+  J_d(Δ_L−Δ_R) = 3λh.
+
+When λ=1/r, the first nonzero derivatives for N≥2m+6 are
+
+  J_(2m+3)(D_L)     = 4(m+1) r h
+  J_(2m+1)(D_R)     = −r h
+  J_(2m+1)(Δ_L−Δ_R) = +r h.
+
+At N=2m+4 replace 4(m+1) by 4m+5. Only the left coefficient changes.
+At N=2m+2 all three placements coincide. No order distinguishes them.
+At λ=−1/r the two sides exchange roles. At λ=0 the mirror outputs
+coincide for all time even though each can differ from B.
+
+At m=1,2,3 on large enough rings the tuned left orders are 5,7,9
+and their derivative values are 8rh,12rh,16rh. The right orders are
+3,5,7 and the values are all −rh. For m=1 the fifth derivative refers
+only to the left comparison with B. The direct contrast begins at t³.
+
+3   Proof draft
+
+3.1   How a weak edge enters the calculation
+
+Let X be the all-unit trajectory. Let Y be a single-defect solution.
+Denote the corresponding vector fields by F and G. With z=Y−X,
+
+  z′=A(t)z+b(t),   z(0)=0,
+  b(t)=G(X(t))−F(X(t)),
+  A(t)=∫₀¹ DG(X(t)+u z(t)) du.
+
+This identity is exact. A has diagonal and nearest-neighbor entries
+only. At either defect endpoint, b equals −h times f of the gap from
+that endpoint to the other in X. All other components of b vanish.
+
+Differentiate the equation j times at zero. With l running from 0 to j,
+
+  J_(j+1)(z) = J_j(b) + Σ_l binom(j,l) J_l(A) J_(j−l)(z).
+
+A forcing derivative of order j first contributes to z at j+1.
+Each new matrix step then costs at least one more order. A step whose
+entry vanishes at zero costs at least two. Diagonal steps also cost at
+least one. Thus shortest walks give the earliest possible terms. An
+extra step cannot improve the order unless it bypasses a zero. The
+bypass bound below deals with that possibility explicitly.
+
+3.2   Outward induction and generic return
+
+Put q=f(−a)=(3λ−r)/2 and p=f(a)=(3λ+r)/2. At distances j=1 from
+the kicked pair, nodes −1 and 2 have first derivatives q and p.
+For 1≤j≤N/2−1 the nodes −j and j+1 have zero derivatives before
+order j and order-j derivatives q and p, respectively.
+
+Indeed, each node one step farther starts with zero gaps on its two
+edges until the inward neighbor contributes at the preceding order.
+Here f(0)=0 and f′(0)=1. The node itself and its other neighbor have
+no earlier contribution. Integration transfers that coefficient one
+order later. Formally, induction in time order first gives zero outside
+distance j at order j, then gives the stated values on the boundary.
+The opposite path is longer for these nodes.
+
+For L and R the near endpoint's forcing at order m is therefore hq
+and hp respectively. The other endpoint is at least m+1 steps from
+the kicked pair. Even though its forcing can start at the same order,
+its return is longer. The shortest return from the near endpoint takes
+m steps after the forcing integration. Its first m−1 slopes are one.
+The final inbound slopes are f′(a)=q/r and f′(−a)=−p/r. The observable
+subtracts the left node and adds the right node. This yields −hq²/r
+and −hp²/r at 2m+1 relative to X. B contributes later by section 3.4.
+
+3.3   Positive tuning and the two extra orders
+
+At λ=1/r, q=0, p=r. The right formula is already nonzero. On the left,
+X′₀(0)=r, X′₋₁(0)=0, and X″₋₁(0)=f′(−a)r=−r. For j=1,...,m, the
+left node −j therefore has first nonzero derivative −r at order j+1.
+The induction uses the same unit slopes. The competing path from the
+right kick has length N−1−j>j+1 for j≤m. At −m−1 the first possible
+order is at least m+2, including the path from the right.
+
+At −m the forcing has derivative −hr at m+1. Integrating and returning
+over m−1 unit-slope links gives J_(2m+1)(z₋₁)=−hr. The final inbound
+entry A_{0,−1} has initial value f′(a)=0. Its first derivative is
+f″(a)(−r)=2 because both trajectories have identical initial velocities.
+Thus at the final step, the product rule first contributes
+
+  J_(2m+3)(z₀)=binom(2m+2,1) · 2 · (−hr).
+
+Any other walk through that directed link incurs the same extra order
+plus its additional steps. Avoiding the link requires at least N−m−2
+steps from either defect endpoint to {0,1}. Including the forcing, such
+a term can first enter at order (m+1)+1+(N−m−2)=N≥2m+4. Reaching
+node 1 via node 0 also costs at least one further step. Negating the
+node-0 term yields 4(m+1)rh for the gap relative to X.
+
+Induction in m is now explicit. Increasing m by one, with sufficient N,
+adds one outward and one inward unit-slope step. At node −1 the order
+rises by two and its derivative stays −hr. The last product-rule factor
+grows from 2(2m+2) to 2(2m+4). Starting from 8rh at m=1, the left
+derivative therefore increases by 4rh per step. On the right, the
+constant final slope leaves −rh unchanged. Both orders rise by two.
+
+3.4   The finite-ring correction
+
+Set n=N/2. In B the two endpoints n and n+1 have order-(n−1)
+derivatives p and q in X. Their forcing derivatives are h(p−q) and
+h(q−p). A return requires n−1 more steps after the initial integration.
+Both shortest paths contribute at order 2n−1=N−1, giving
+
+  J_(N−1)(Δ_B−Δ_X) = h(p−q)(−p/r + q/r) = −rh.
+
+This is later than 2m+3 for N≥2m+6. At N=2m+4 it occurs at exactly
+2m+3, so subtraction adds rh to the tuned left derivative. For example,
+at m=1 the coefficient is 9rh on a six-node ring and 8rh on eight or
+more even nodes. No earlier term changes.
+
+3.5   Reflection and tuning
+
+Define φᵢ(t)=−θ_(1−i)(t). This preserves the kick and the unwrapped
+observable. It sends e to −e, and −f_λ(x)=f_(−λ)(−x). Thus
+Δ_L(t,λ)=Δ_R(t,−λ) and Δ_B is even in λ. Time runs forward throughout.
+In particular the sign of the lag selects the delayed side.
+
+For fixed a=2π/3 and λ=1/r+ε, J_d(D_L)=−3rh ε²/4. A single control
+must be tuned on that slice. The small coefficient persists nearby,
+but for any nonzero ε the left contrast already has order d.
+
+4   Varying the kick | New exploratory controls
+
+Here 0<a<π and N≥2m+6. Define U=f(−a) and W=f′(a). The same path
+argument gives J_d(D_L)=−h U W. The two zero curves are
+
+  U=0     λ=cot(a/2)      initial drive vanishes
+  W=0     λ=−cot a        initial receiving slope vanishes.
+
+They meet only at a=2π/3, λ=1/√3 in this domain. The determinant of
+the Jacobian of (U,W) with respect to (a,λ) there is 3√3/2. Thus the
+intersection imposes two independent conditions in the full plane.
+
+The following derivatives compare L with B only. With U=0 alone,
+f′(−a)=−1 and X′₀(0)=f(a)+f(2a)=4 sin(a)(1+cos(a)). The extra order
+on the way out gives J_(d+1)(D_L)=4h sin(a)(1+cos(a)) W.
+With W=0 alone, f(2a)=0 and the final slope has derivative
+f″(a)[f(−a)−f(a)]=2. The extra order on the return gives
+J_(d+1)(D_L)=−2d h U. Each expression is nonzero under its condition.
+
+Examples for m=1, N=12 with symbolic κ
+  a=90°,  λ=2      neither zero     3rd derivative   −2h
+  a=90°,  λ=1      drive only       4th derivative   +4h
+  a=90°,  λ=0      slope only       4th derivative   +6h
+  a=120°, λ=1/√3   both zeros       5th derivative   +8√3 h
+
+The fourth-order controls distinguish the two mechanisms that coincide
+at the original tuned point. Two exact routines checked 24 cases after
+unblinding. See controls.py, controls.txt and REPLICATION.txt. The proof
+draft makes the general claim. The checks cover the stated finite sample.
+
+5   Scope, related work and review targets
+
+Only the selected gap and specific initial state enter the calculation.
+For autonomous dynamics, successive output derivatives are iterated Lie
+derivatives along each model's vector field. Comparing their values for
+different models does not test the rank of their state gradients.
+
+Earlier literature already contains the coupling law, power series
+tests and sensitivity of observability to network structure. A focused
+search did not locate this exact pair of cancellations, distance formula
+and baseline correction together. Priority remains open.
+
+A. Coupling and oscillator networks
+• M. C. Cross, Improving the Frequency Precision of Oscillators by
+  Synchronization, Eq. (5). The coupling law is identical after renaming
+  γ to λ. This is precedent for the model itself.
+  https://arxiv.org/abs/1109.3684
+• Gill and Li, Identifying Network Structure of Nonlinear Dynamical
+  Systems, Eqs. (33)–(35). Perturbations of edge weights under partial
+  observation in the ordinary sinusoidal Kuramoto model.
+  https://arxiv.org/abs/2509.13505
+• Riascos, Dissimilarity between synchronization processes on networks,
+  Fig. 4. Comparison of transient dynamics for a ring and a ring with
+  an added edge. The output and intervention differ from ours.
+  https://arxiv.org/abs/2309.13163
+
+B. Nonlinear identification and sensing
+• Pohjanpalo, System identifiability based on the power series expansion
+  of the solution. Precedent for the derivative method.
+  https://www.sciencedirect.com/science/article/pii/0025556478900639
+• Structural Properties of Dynamic Systems Biology Models: Identifiability,
+  Reachability, and Initial Conditions. Lie derivatives, rank tests and
+  the role of a special initial state.
+  https://www.mdpi.com/2227-9717/5/2/29
+• Liu, Slotine and Barabási, Observability of complex systems. Graphical
+  criteria for selecting measured variables.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC3574950/
+• Whalen et al., Observability and Controllability of Nonlinear Networks:
+  The Role of Symmetry. Effects of symmetry and sensor choice.
+  https://doi.org/10.1103/PhysRevX.5.011005
+• Schaub et al., Graph partitions and cluster synchronization in networks
+  of oscillators. Section III.B.3 separates synchronous and transverse
+  perturbations along clustered solutions using equitable partitions.
+  https://doi.org/10.1063/1.4961065
+
+C. Propagation and link detection
+• Rahimian and Preciado, Failure Detection and Isolation in Integrator
+  Networks, assumptions 1 and 2. Nonzero shortest-path sums and local
+  excitation in a switched linear fault setting. Our edge weight stays
+  fixed throughout each nonlinear trajectory.
+  https://arxiv.org/abs/1409.5401
+• Zhang, Witthaut and Timme, Topological Determinants of Perturbation
+  Spreading in Networks. Topology and the timing of transient responses.
+  https://doi.org/10.1103/PhysRevLett.125.218301
+
+Next review targets are the competing-path bounds, both independent
+single-zero controls, the N=2m+4 correction, and any prior exact result.
+At fixed m the tuned left signal near zero is proportional to
+t^(2m+3)/(2m+3)!. No time interval of exact silence follows. Finite-noise
+testing needs explicit sampling times, noise and a decision rule.
+Long-run changes in transitions, recovery or accessibility need a
+separate experiment.

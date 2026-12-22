@@ -1,0 +1,33 @@
+Python 3.12.16 SymPy 1.14.0
+PASS. Original source SHA-256 4ab70a3ea1101036bbeafe30c1533495f9b9b9fe8c975c7e54475018511fc93c
+PASS. 96 entries exactly equal after canonical formatting.
+Common output SHA-256 1355aa64e3104c10a59b8e0efd6931320090a2d33a800882a23d7b85ba009e89
+Distance extension using both recurrences. Each row gives the first nonzero ordinary derivative order and value.
+PASS m=1 N=6 lag=sqrt(3)/3 L-B: 5 -9*sqrt(3)*(k - 1) R-B: 3 sqrt(3)*(k - 1)
+PASS m=1 N=6 lag=lambda L-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=1 N=8 lag=sqrt(3)/3 L-B: 5 -8*sqrt(3)*(k - 1) R-B: 3 sqrt(3)*(k - 1)
+PASS m=1 N=8 lag=lambda L-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=1 N=12 lag=sqrt(3)/3 L-B: 5 -8*sqrt(3)*(k - 1) R-B: 3 sqrt(3)*(k - 1)
+PASS m=1 N=12 lag=lambda L-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=1 N=16 lag=sqrt(3)/3 L-B: 5 -8*sqrt(3)*(k - 1) R-B: 3 sqrt(3)*(k - 1)
+PASS m=1 N=16 lag=lambda L-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=1 N=20 lag=sqrt(3)/3 L-B: 5 -8*sqrt(3)*(k - 1) R-B: 3 sqrt(3)*(k - 1)
+PASS m=1 N=20 lag=lambda L-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 3 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=2 N=8 lag=sqrt(3)/3 L-B: 7 -13*sqrt(3)*(k - 1) R-B: 5 sqrt(3)*(k - 1)
+PASS m=2 N=8 lag=lambda L-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=2 N=10 lag=sqrt(3)/3 L-B: 7 -12*sqrt(3)*(k - 1) R-B: 5 sqrt(3)*(k - 1)
+PASS m=2 N=10 lag=lambda L-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=2 N=12 lag=sqrt(3)/3 L-B: 7 -12*sqrt(3)*(k - 1) R-B: 5 sqrt(3)*(k - 1)
+PASS m=2 N=12 lag=lambda L-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=2 N=16 lag=sqrt(3)/3 L-B: 7 -12*sqrt(3)*(k - 1) R-B: 5 sqrt(3)*(k - 1)
+PASS m=2 N=16 lag=lambda L-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=2 N=20 lag=sqrt(3)/3 L-B: 7 -12*sqrt(3)*(k - 1) R-B: 5 sqrt(3)*(k - 1)
+PASS m=2 N=20 lag=lambda L-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 5 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=3 N=10 lag=sqrt(3)/3 L-B: 9 -17*sqrt(3)*(k - 1) R-B: 7 sqrt(3)*(k - 1)
+PASS m=3 N=10 lag=lambda L-B: 7 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 7 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=3 N=12 lag=sqrt(3)/3 L-B: 9 -16*sqrt(3)*(k - 1) R-B: 7 sqrt(3)*(k - 1)
+PASS m=3 N=12 lag=lambda L-B: 7 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 7 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=3 N=16 lag=sqrt(3)/3 L-B: 9 -16*sqrt(3)*(k - 1) R-B: 7 sqrt(3)*(k - 1)
+PASS m=3 N=16 lag=lambda L-B: 7 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 7 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4
+PASS m=3 N=20 lag=sqrt(3)/3 L-B: 9 -16*sqrt(3)*(k - 1) R-B: 7 sqrt(3)*(k - 1)
+PASS m=3 N=20 lag=lambda L-B: 7 sqrt(3)*(k - 1)*(sqrt(3)*lambda - 1)**2/4 R-B: 7 sqrt(3)*(k - 1)*(sqrt(3)*lambda + 1)**2/4

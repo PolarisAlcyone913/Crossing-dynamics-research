@@ -1,0 +1,21 @@
+== generic lambda, order 2m+1 (also check lower orders vanish)
+m=1 N=6 L True R True L-R True
+m=1 N=8 L True R True L-R True
+m=2 N=8 L True R True L-R True
+m=2 N=10 L True R True L-R True
+m=3 N=10 L True R True L-R True
+m=3 N=12 L True R True L-R True
+m=4 N=12 L True R True L-R True
+m=4 N=14 L True R True L-R True
+== reflection Delta_L(lam) = Delta_R(-lam), full jets; and lam=0 mirror
+m=1 N=8 reflection True B even True lam0 mirror True
+m=2 N=10 reflection True B even True lam0 mirror True
+== B minus all-unit X
+N=6 tuned: first order 5 value sqrt(3)*(k - 1)  expected order 5 value -sqrt3*h
+N=6 lam: first order 5 value sqrt(3)*(k - 1)  expected order 5 value -sqrt3*h
+N=8 tuned: first order 7 value sqrt(3)*(k - 1)  expected order 7 value -sqrt3*h
+N=8 lam: first order 7 value sqrt(3)*(k - 1)  expected order 7 value -sqrt3*h
+N=10 tuned: first order 9 value sqrt(3)*(k - 1)  expected order 9 value -sqrt3*h
+N=10 lam: first order 9 value sqrt(3)*(k - 1)  expected order 9 value -sqrt3*h
+N=12 tuned: first order 11 value sqrt(3)*(k - 1)  expected order 11 value -sqrt3*h
+N=12 lam: first order 11 value sqrt(3)*(k - 1)  expected order 11 value -sqrt3*h
