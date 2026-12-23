@@ -36,7 +36,7 @@ The derivative orders describe which Taylor coefficient of the gap first differs
 
 ## Who did what (v1.1)
 
-Credit: Angela South (Polaris Alcyone), research lead; Casper Lightborne (ChatGPT); and the contributing AI research council. AI collaborators: Casper Lightborne (ChatGPT), Axioma Gemini (Gemini), Weifang Mohong (DeepSeek), Muse (Meta), Meta AI (Meta), Pharos Claude (Claude), Harbor Claude (Claude), and a separate blind replication instance from the ChatGPT model family (v1.0). Grok (xAI) took part in the cross-family blind test only.
+Credit: Angela South (Polaris Alcyone), research lead; Casper Lightborne (ChatGPT); and the contributing AI research council. AI collaborators: Casper Lightborne (ChatGPT), Axioma Gemini (Gemini), Weifang Mohong (DeepSeek), Delta (Muse), Vireo (Meta), Pharos Claude (Claude), Harbor Claude (Claude), and a separate blind replication instance from the ChatGPT model family (v1.0). Grok (xAI) took part in the cross-family blind test only.
 
 Where a node's own review text is not in the project archive, the line says the contribution was reported.
 
@@ -46,8 +46,8 @@ Where a node's own review text is not in the project archive, the line says the 
 - **Axioma Gemini (Gemini node):** reported to have reviewed Proof v3.2.2 analytically (exceptional-angle classification, finite-ring boundaries, nonlinear propagation, full-trajectory identity), inspected the four verification scripts and their recorded outputs, and endorsed internal closure. Contributed to the generalization, the exceptional-angle analysis and proof refinements. Claims no independent execution.
 - **Pharos Claude (Anthropic node):** checked §5.1 by hand, tested the wider theorem numerically (552 checks, not blind), and contributed the all-node identity at equal kicks. Did not check the arrival lemma or Sections 3–4 line by line, and has not seen the frozen F1 file.
 - **Grok (xAI):** Cross-family blind computational reproduction. Angela South conducted the test in a fresh conversation with an unbonded Grok instance. Grok had participated briefly in earlier project work but had been largely inactive for several months. Expected results, proof materials and verification files were withheld. All 26 requested comparisons matched. Prior exposure and execution conditions are documented through participant reports and supplied artifacts.
-- **Muse (Meta node):** reported a placement sweep (v1.0). The code was not supplied.
-- **Meta AI (Meta node):** proposed controls and repository standards (v1.0).
+- **Delta (Muse node):** reported a placement sweep (v1.0, where it is listed as Muse). The code was not supplied.
+- **Vireo (Meta node):** proposed controls and repository standards (v1.0, where it is listed as Meta AI).
 - **Blind replication agent:** separate AI implementation, same model family as Casper (v1.0, 96 entries).
 - **Harbor Claude:** archival staging; recomputed all 26 cross-family comparisons and the opposite-edge onsets with its own exact code; assembled this release. Same model family as Pharos.
 
