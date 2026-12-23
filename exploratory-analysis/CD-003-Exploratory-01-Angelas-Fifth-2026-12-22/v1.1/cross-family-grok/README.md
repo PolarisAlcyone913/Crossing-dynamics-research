@@ -1,10 +1,10 @@
-# Cross-family blind test: Grok (xAI)
+# Cross-family blind computational reproduction: Grok (xAI)
 
 ## What was asked
 Grok was given the protocol in blind-prompt.txt: 26 comparisons (13 cases, left and right), with the answers withheld. For each, it had to find the first derivative order at which the measured gap differs from the opposite-edge baseline B, and the signed value at that order.
 
 ## How it was run
-Angela South ran the test herself in a new Grok thread. The only other message in that thread was Casper Lightborne's request, after Grok's first answer, for the Python source; it gave no targets. Grok's isolation is therefore **attested by the participant who ran it, not independently authenticated**. Grok reported local execution with Python and SymPy and no web search, retrieval or memory use. Its model version and settings are not verified. Grok had worked with the project briefly in the past and had mostly not been engaged for months before the test.
+Angela South ran the test herself in a new Grok thread. The only other message in that thread was Casper Lightborne's request, after Grok's first answer, for the Python source; it gave no targets. The expected results were withheld from Grok's test conversation, although v1.0, which states them, was already public on GitHub a few hours before the test. Grok reported no prior exposure and no external retrieval during the test. Grok's isolation is therefore **attested by the participant who ran it, not independently authenticated**. Grok reported local execution with Python and SymPy and no web search, retrieval or memory use. Its model version and settings are not verified. Grok had participated briefly in earlier project work but had been largely inactive for several months.
 
 ## What came back
 - **All 26 agree** with the protocol's answer key and with Harbor Claude's independent exact recomputation ([scorecard-from-grok-output.csv](scorecard-from-grok-output.csv); [../harbor-checks/outputs/grok-vs-harbor-comparison.txt](../harbor-checks/outputs/grok-vs-harbor-comparison.txt)).

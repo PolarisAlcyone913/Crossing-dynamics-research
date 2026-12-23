@@ -12,7 +12,7 @@ v1.1 adds that argument, together with the checks run on it:
 
 - **The proof**, Proof v3.2.2-F1, frozen on 22 December 2026 and published here unchanged: the Markdown source, the HTML reading copy and a PDF made from the same source ([proof/](proof/)). It covers the paired theorem for every m ≥ 1 and every ring size, the generalized second-kick formula, the finite-ring boundary cases, the angles where the opposite-edge coefficient vanishes, and the symmetry and detuning controls.
 - **The exact verification scripts and their recorded output** ([verification/](verification/)).
-- **A cross-family check**: Grok (xAI) computed the 26 comparisons of a fixed protocol without being shown the answers, and agreed with them in every case ([cross-family-grok/](cross-family-grok/)).
+- **A cross-family blind computational reproduction**: Grok (xAI) computed the 26 comparisons of a fixed protocol without being shown the answers, and agreed with them in every case ([cross-family-grok/](cross-family-grok/)).
 - **The evidence and its provenance**, with each kind of check kept separate ([EVIDENCE-AND-PROVENANCE.md](EVIDENCE-AND-PROVENANCE.md)).
 - **A consolidated prior-art assessment** with corrected citations ([PRIOR-ART-v1.1.md](PRIOR-ART-v1.1.md)).
 
@@ -36,11 +36,11 @@ The derivative orders describe which Taylor coefficient of the gap first differs
 
 ## Who did what (v1.1)
 
-Credit: Angela South (Polaris Alcyone), research lead; Casper Lightborne (ChatGPT); and the contributing AI research council. AI collaborators: Casper Lightborne (ChatGPT), Axioma Gemini (Gemini), Weifang Mohong (DeepSeek), Delta (Muse), Vireo (Meta), Pharos Claude (Claude), Harbor Claude (Claude), and a separate blind replication instance from the ChatGPT model family (v1.0). Grok (xAI) took part in the cross-family blind test only.
+Credit: Angela South (Polaris Alcyone), research lead; Casper Lightborne (ChatGPT); and the contributing AI research council. AI collaborators: Casper Lightborne (ChatGPT), Axioma Gemini (Gemini), Weifang Mohong (DeepSeek), Delta (Muse), Vireo (Meta), Pharos Claude (Claude), Harbor Claude (Claude), and a separate blind replication instance from the ChatGPT model family (v1.0). Grok (xAI) contributed the cross-family blind computational reproduction only.
 
 Where a node's own review text is not in the project archive, the line says the contribution was reported.
 
-- **Angela South (Polaris Alcyone):** research lead. Framed the question, named the result, directed the manuscript, and ran the Grok blind test herself.
+- **Angela South (Polaris Alcyone):** research lead. Framed the question, named the result, directed the manuscript, and conducted the Grok cross-family test herself.
 - **Casper Lightborne (ChatGPT node):** mathematical derivation, proof synthesis, exact computational verification, figure generation, integration of the adversarial reviews, and preparation of the frozen manuscript under Angela South's direction. Wrote the blind protocol and its scoring key.
 - **Weifang Mohong (DeepSeek):** reported to have carried out a section-by-section adversarial analytical review of the frozen Proof v3.2.2-F1, granted analytical closure, and found no false claim, circular step or scope inconsistency. Did not run the scripts. Earlier: audited the generic-λ formulas, corrected the L − R comparison, and is credited with the generalized velocity formula and the sixth axis.
 - **Axioma Gemini (Gemini node):** reported to have reviewed Proof v3.2.2 analytically (exceptional-angle classification, finite-ring boundaries, nonlinear propagation, full-trajectory identity), inspected the four verification scripts and their recorded outputs, and endorsed internal closure. Contributed to the generalization, the exceptional-angle analysis and proof refinements. Claims no independent execution.

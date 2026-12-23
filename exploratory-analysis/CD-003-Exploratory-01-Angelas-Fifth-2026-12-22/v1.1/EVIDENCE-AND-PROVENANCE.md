@@ -8,7 +8,7 @@ Each row is a different kind of evidence. The counts are not added together. Non
 | Selected exact checks | 123 (66 + 42 + 15) | Casper Lightborne's exact recurrence over Q(ζ₃₆)[κ]; Pharos Claude reports a byte-identical rerun | No; known answers | Each selected derivative matches, with all lower orders zero | verification/ |
 | Numerical checks | 552 (72 exceptional, 480 placement) | Pharos Claude, 80 digits; rerun by Casper | No; known targets | 0 failures | verification/pharos_v32.py, rerun.txt |
 | Symbolic audit against the uniform ring | 364 contrasts, 28 placements, orders 1–13 | Pharos Claude | No | All agreed (reported; the raw audit isn't in this release) | Reported in the proof's §6 and the project log |
-| Cross-family blind test | 26 comparisons (24 finite, 2 identities) | Grok (xAI), run by Angela South | Blind as administered and reported by Angela South; not independently authenticated | 26 of 26 agree with the key | cross-family-grok/ |
+| Cross-family blind computational reproduction | 26 comparisons (24 finite, 2 identities) | Grok (xAI), run by Angela South | Blind as administered and reported by Angela South; not independently authenticated. Expected results were withheld from the test conversation, but v1.0 was already public | 26 of 26 agree with the key | cross-family-grok/ |
 | Rerun of Grok's code | 13 batch lines; 3 of 7 higher-order cells | The project's main Claude session | No | Matches Grok's output (reported, not archived) | cross-family-grok/README.md |
 | Harbor recheck | 26 comparisons; opposite-edge onsets at N = 12, 16, 20 | Harbor Claude, own code, Python standard library | No; same model family as Pharos | All 26 match. B first differs from U at orders 11, 15, 19, each −√3(1 − κ) | harbor-checks/ |
 
