@@ -1,0 +1,66 @@
+PASS 6 -2 None 1 120 0 5 nonzero
+PASS 6 -2 3 1 120 0 5 nonzero
+PASS 5 -2 None 1 120 0 5 nonzero
+PASS 6 3 None 1 120 0 5 zero through n
+PASS 6 -2 None 1 120 60 5 nonzero
+PASS 6 -2 3 1 120 60 5 nonzero
+PASS 5 -2 None 1 120 60 5 nonzero
+PASS 6 3 None 1 120 60 5 zero through n
+PASS 6 -2 None 1 120 100 5 nonzero
+PASS 6 -2 3 1 120 100 5 nonzero
+PASS 5 -2 None 1 120 100 5 nonzero
+PASS 6 3 None 1 120 100 5 nonzero
+PASS 6 -2 None 1 120 120 5 nonzero
+PASS 6 -2 3 1 120 120 5 nonzero
+PASS 5 -2 None 1 120 120 5 nonzero
+PASS 6 3 None 1 120 120 5 nonzero
+PASS 6 -2 None 1 120 -120 5 nonzero
+PASS 6 -2 3 1 120 -120 5 nonzero
+PASS 5 -2 None 1 120 -120 5 nonzero
+PASS 6 3 None 1 120 -120 5 zero through n
+PASS 8 -3 None 2 120 0 7 nonzero
+PASS 8 -3 4 2 120 0 7 nonzero
+PASS 7 -3 None 2 120 0 7 nonzero
+PASS 8 4 None 2 120 0 7 zero through n
+PASS 8 -3 None 2 120 60 7 nonzero
+PASS 8 -3 4 2 120 60 7 nonzero
+PASS 7 -3 None 2 120 60 7 nonzero
+PASS 8 4 None 2 120 60 7 zero through n
+PASS 8 -3 None 2 120 100 7 nonzero
+PASS 8 -3 4 2 120 100 7 nonzero
+PASS 7 -3 None 2 120 100 7 nonzero
+PASS 8 4 None 2 120 100 7 nonzero
+PASS 8 -3 None 2 120 120 7 nonzero
+PASS 8 -3 4 2 120 120 7 nonzero
+PASS 7 -3 None 2 120 120 7 nonzero
+PASS 8 4 None 2 120 120 7 nonzero
+PASS 8 -3 None 2 120 -120 7 nonzero
+PASS 8 -3 4 2 120 -120 7 nonzero
+PASS 7 -3 None 2 120 -120 7 nonzero
+PASS 8 4 None 2 120 -120 7 zero through n
+PASS 12 -5 None 4 120 0 11 nonzero
+PASS 12 -5 6 4 120 0 11 nonzero
+PASS 11 -5 None 4 120 0 11 nonzero
+PASS 12 6 None 4 120 0 11 zero through n
+PASS 12 -5 None 4 120 60 11 nonzero
+PASS 12 -5 6 4 120 60 11 nonzero
+PASS 11 -5 None 4 120 60 11 nonzero
+PASS 12 6 None 4 120 60 11 zero through n
+PASS 12 -5 None 4 120 100 11 nonzero
+PASS 12 -5 6 4 120 100 11 nonzero
+PASS 11 -5 None 4 120 100 11 nonzero
+PASS 12 6 None 4 120 100 11 nonzero
+PASS 12 -5 None 4 120 120 11 nonzero
+PASS 12 -5 6 4 120 120 11 nonzero
+PASS 11 -5 None 4 120 120 11 nonzero
+PASS 12 6 None 4 120 120 11 nonzero
+PASS 12 -5 None 4 120 -120 11 nonzero
+PASS 12 -5 6 4 120 -120 11 nonzero
+PASS 11 -5 None 4 120 -120 11 nonzero
+PASS 12 6 None 4 120 -120 11 zero through n
+PASS 12 -2 6 1 120 120 3 nonzero
+PASS 100 degrees -2 4
+PASS 100 degrees -2 4
+PASS 12 2 6 1 120 120 3 nonzero
+PASS 100 degrees 2 3
+PASS 100 degrees 2 3

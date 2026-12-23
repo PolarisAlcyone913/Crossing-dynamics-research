@@ -1,0 +1,1 @@
+Python 3.13.18, standard library only (fractions, math). Run: python3 harbor_grok26.py 15 ; python3 harbor_BvsU.py (same folder).

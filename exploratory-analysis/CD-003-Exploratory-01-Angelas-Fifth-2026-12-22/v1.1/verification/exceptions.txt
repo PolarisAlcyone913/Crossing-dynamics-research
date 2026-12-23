@@ -1,0 +1,15 @@
+PASS 4 2 None 1 120 0 4 nonzero
+PASS 4 2 None 1 120 60 4 nonzero
+PASS 4 2 None 1 120 -120 4 zero through n
+PASS 6 3 None 2 120 0 6 nonzero
+PASS 6 3 None 2 120 60 6 nonzero
+PASS 6 3 None 2 120 -120 6 zero through n
+PASS 8 4 None 3 120 0 8 nonzero
+PASS 8 4 None 3 120 60 8 nonzero
+PASS 8 4 None 3 120 -120 8 zero through n
+PASS 10 5 None 4 120 0 10 nonzero
+PASS 10 5 None 4 120 60 10 nonzero
+PASS 10 5 None 4 120 -120 10 zero through n
+PASS 12 6 None 5 120 0 12 nonzero
+PASS 12 6 None 5 120 60 12 nonzero
+PASS 12 6 None 5 120 -120 12 zero through n

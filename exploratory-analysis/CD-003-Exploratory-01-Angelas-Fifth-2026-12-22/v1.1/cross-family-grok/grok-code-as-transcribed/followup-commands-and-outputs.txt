@@ -1,0 +1,91 @@
+Confirmation: The higher-order follow-up runs invoked /tmp/optimized_analyze.py unchanged. They imported it as a module (import optimized_analyze as oa) and called the existing find_first_nonzero_diff function with elevated max_order values. No alternative implementation was used. Original artifacts remain intact in the sandbox; the commands and outputs below are the originals (not reconstructions).
+Exact original execution commands (higher-order follow-ups)
+These were launched in parallel from a single shell invocation:
+python3 -c '
+import sys
+sys.path.insert(0,"/tmp")
+import optimized_analyze as oa
+import sympy as sp
+lam = 1/sp.sqrt(3)
+print("N=16 m=4 L should be 11")
+print(oa.find_first_nonzero_diff(16, 4, lam, max_order=12))
+' > /tmp/res_16_4.txt 2>&1 &
+echo "started 16_4"
+python3 -c '
+import sys
+sys.path.insert(0,"/tmp")
+import optimized_analyze as oa
+import sympy as sp
+lam = 1/sp.sqrt(3)
+print("N=16 m=5")
+print(oa.find_first_nonzero_diff(16, 5, lam, max_order=14))
+' > /tmp/res_16_5.txt 2>&1 &
+echo "started 16_5"
+python3 -c '
+import sys
+sys.path.insert(0,"/tmp")
+import optimized_analyze as oa
+import sympy as sp
+lam = 1/sp.sqrt(3)
+print("N=20 m=4")
+print(oa.find_first_nonzero_diff(20, 4, lam, max_order=12))
+' > /tmp/res_20_4.txt 2>&1 &
+echo "started 20_4"
+python3 -c '
+import sys
+sys.path.insert(0,"/tmp")
+import optimized_analyze as oa
+import sympy as sp
+lam = 1/sp.sqrt(3)
+print("N=20 m=5")
+print(oa.find_first_nonzero_diff(20, 5, lam, max_order=14))
+' > /tmp/res_20_5.txt 2>&1 &
+echo "started 20_5"
+python3 -c '
+import sys
+sys.path.insert(0,"/tmp")
+import optimized_analyze as oa
+import sympy as sp
+lam = 1/sp.sqrt(3)
+print("N=12 m=4")
+print(oa.find_first_nonzero_diff(12, 4, lam, max_order=12))
+' > /tmp/res_12_4.txt 2>&1 &
+echo "started 12_4"
+python3 -c '
+import sys
+sys.path.insert(0,"/tmp")
+import optimized_analyze as oa
+import sympy as sp
+print("N=12 m=5 lam1, should be zero identity")
+lam = 1/sp.sqrt(3)
+print(oa.find_first_nonzero_diff(12, 5, lam, max_order=5))  # small, since same
+' > /tmp/res_12_5.txt 2>&1 &
+echo "started 12_5"
+# For lam=0, already have, but perhaps confirm no lower, and maybe higher to see if same
+echo "All started"
+Corresponding raw outputs (original files)
+/tmp/res_12_4.txt:
+N=12 m=4
+N=12, m=4, L_edge=7, R_edge=5, B_edge=6, lam=sqrt(3)/3
+{'L': (11, 21*sqrt(3)*(1 - k)), 'R': (9, sqrt(3)*(k - 1))}
+/tmp/res_12_5.txt:
+N=12 m=5 lam1, should be zero identity
+N=12, m=5, L_edge=6, R_edge=6, B_edge=6, lam=sqrt(3)/3
+{'L': ('no nonzero up to 5', None), 'R': ('no nonzero up to 5', None)}
+/tmp/res_16_4.txt:
+N=16 m=4 L should be 11
+N=16, m=4, L_edge=11, R_edge=5, B_edge=8, lam=sqrt(3)/3
+{'L': (11, 20*sqrt(3)*(1 - k)), 'R': (9, sqrt(3)*(k - 1))}
+/tmp/res_16_5.txt:
+N=16 m=5
+N=16, m=5, L_edge=10, R_edge=6, B_edge=8, lam=sqrt(3)/3
+{'L': (13, 24*sqrt(3)*(1 - k)), 'R': (11, sqrt(3)*(k - 1))}
+/tmp/res_20_4.txt:
+N=20 m=4
+N=20, m=4, L_edge=15, R_edge=5, B_edge=10, lam=sqrt(3)/3
+{'L': (11, 20*sqrt(3)*(1 - k)), 'R': (9, sqrt(3)*(k - 1))}
+/tmp/res_20_5.txt:
+N=20 m=5
+N=20, m=5, L_edge=14, R_edge=6, B_edge=10, lam=sqrt(3)/3
+{'L': (13, 24*sqrt(3)*(1 - k)), 'R': (11, sqrt(3)*(k - 1))}
+These are the original artifacts. The reported first nonzero orders (11 and 13) and signed coefficients match the values returned by the unchanged find_first_nonzero_diff implementation.

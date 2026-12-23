@@ -1,0 +1,12 @@
+checks 552 failures 0
+-- equal kicks -120/-120: largest derivative difference over EVERY node, orders 0..18
+4 0.0 0.0  largest gap derivative across opposite edge: 0.0
+4 0.5 0.0  largest gap derivative across opposite edge: 0.0
+8 0.0 0.0  largest gap derivative across opposite edge: 0.0
+8 0.5 0.0  largest gap derivative across opposite edge: 0.0
+12 0.0 0.0  largest gap derivative across opposite edge: 0.0
+12 0.5 0.0  largest gap derivative across opposite edge: 0.0
+-- same start, distinct placements N=12: first order at which gap Delta differs from U
+1 [(5, '6.9282032'), (5, '-6.9282032')]
+2 [(7, '10.392305'), (7, '-10.392305')]
+3 [(9, '13.856406'), (9, '-13.856406')]

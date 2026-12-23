@@ -1,4 +1,3 @@
-# Staged for Angela South's approval. Not committed.
 cff-version: 1.2.0
 message: "If you use this research record, please cite it as below."
 title: "Crossing Dynamics: an open research program in accessibility, navigation and reconfiguration"
@@ -17,7 +16,8 @@ abstract: >-
   An open research record with preregistered experiments (CD-001, CD-002; 0 of 3
   registered predictions supported) and dated exploratory analyses, including
   "Angela's Fifth — Local Distinguishability in a Phase-Lagged Oscillator Ring",
-  an exploratory analytical result. Credit: Angela South (Polaris Alcyone), research lead;
+  an exploratory analytical result, with its written proof (v1.1, Proof v3.2.2-F1;
+  internal AI-assisted review only, human review pending). Credit: Angela South (Polaris Alcyone), research lead;
   Casper Lightborne (ChatGPT); and the contributing AI research council. AI collaborators: Casper Lightborne (ChatGPT),
   Axioma Gemini (Gemini), Weifang Mohong (DeepSeek), Muse (Meta), Meta AI (Meta), Pharos
   Claude (Claude) and Harbor Claude (Claude), with a separate blind replication instance from the ChatGPT model family.

@@ -1,0 +1,27 @@
+N=16, m=1, L_edge=14, R_edge=2, B_edge=8, lam=sqrt(3)/3
+  -> {'L': (5, 8*sqrt(3)*(1 - k)), 'R': (3, sqrt(3)*(k - 1))}  time: 47.46471929550171
+N=16, m=2, L_edge=13, R_edge=3, B_edge=8, lam=sqrt(3)/3
+  -> {'L': (7, 12*sqrt(3)*(1 - k)), 'R': (5, sqrt(3)*(k - 1))}  time: 35.130895137786865
+N=16, m=3, L_edge=12, R_edge=4, B_edge=8, lam=sqrt(3)/3
+  -> {'L': (9, 16*sqrt(3)*(1 - k)), 'R': (7, sqrt(3)*(k - 1))}  time: 25.87929081916809
+N=16, m=4, L_edge=11, R_edge=5, B_edge=8, lam=sqrt(3)/3
+  -> {'L': ('no nonzero up to 10', None), 'R': (9, sqrt(3)*(k - 1))}  time: 18.929503679275513
+N=16, m=5, L_edge=10, R_edge=6, B_edge=8, lam=sqrt(3)/3
+  -> {'L': ('no nonzero up to 10', None), 'R': ('no nonzero up to 10', None)}  time: 14.578427791595459
+N=20, m=1, L_edge=18, R_edge=2, B_edge=10, lam=sqrt(3)/3
+  -> {'L': (5, 8*sqrt(3)*(1 - k)), 'R': (3, sqrt(3)*(k - 1))}  time: 43.86796474456787
+N=20, m=2, L_edge=17, R_edge=3, B_edge=10, lam=sqrt(3)/3
+  -> {'L': (7, 12*sqrt(3)*(1 - k)), 'R': (5, sqrt(3)*(k - 1))}  time: 33.189138412475586
+N=20, m=3, L_edge=16, R_edge=4, B_edge=10, lam=sqrt(3)/3
+  -> {'L': (9, 16*sqrt(3)*(1 - k)), 'R': (7, sqrt(3)*(k - 1))}  time: 24.388741731643677
+N=20, m=4, L_edge=15, R_edge=5, B_edge=10, lam=sqrt(3)/3
+  -> {'L': ('no nonzero up to 10', None), 'R': (9, sqrt(3)*(k - 1))}  time: 17.183388233184814
+N=20, m=5, L_edge=14, R_edge=6, B_edge=10, lam=sqrt(3)/3
+  -> {'L': ('no nonzero up to 10', None), 'R': ('no nonzero up to 10', None)}  time: 13.042031049728394
+N=12, m=4, L_edge=7, R_edge=5, B_edge=6, lam=sqrt(3)/3
+  -> {'L': ('no nonzero up to 10', None), 'R': (9, sqrt(3)*(k - 1))}  time: 21.69384264945984
+N=12, m=5, L_edge=6, R_edge=6, B_edge=6, lam=sqrt(3)/3
+  -> {'L': ('no nonzero up to 10', None), 'R': ('no nonzero up to 10', None)}  time: 16.399991273880005
+N=12, m=1, L_edge=10, R_edge=2, B_edge=6, lam=0
+  -> {'L': (3, sqrt(3)*(k - 1)/4), 'R': (3, sqrt(3)*(k - 1)/4)}  time: 68.97030019760132
+Total time: 380.722407579422
